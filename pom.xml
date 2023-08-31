@@ -4,14 +4,13 @@
     <artifactId>school-console-app</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>SchoolConsoleApp</name>
+    
     <properties>
         <junit-jupiter-api.version>5.8.2</junit-jupiter-api.version>
-        <mockito-core.version>4.11.0</mockito-core.version>
-        <mockito-junit-jupiter.version>4.11.0</mockito-junit-jupiter.version>
-        <assertj.version>3.23.1</assertj.version>
         <maven-compiler-plugin.version>3.8.1</maven-compiler-plugin.version>
+        <java.version>1.8</java.version>
     </properties>
-
+    
     <dependencies>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
@@ -19,25 +18,8 @@
             <version>${junit-jupiter-api.version}</version>
             <scope>test</scope>
         </dependency>
-        <dependency>
-            <groupId>org.mockito</groupId>
-            <artifactId>mockito-core</artifactId>
-            <version>${mockito-core.version}</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.mockito</groupId>
-            <artifactId>mockito-junit-jupiter</artifactId>
-            <version>${mockito-junit-jupiter.version}</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.assertj</groupId>
-            <artifactId>assertj-core</artifactId>
-            <version>${assertj.version}</version>
-            <scope>test</scope>
-        </dependency>
     </dependencies>
+    
     <build>
         <plugins>
             <plugin>
@@ -45,8 +27,8 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>${maven-compiler-plugin.version}</version>
                 <configuration>
-                    <source>1.8</source>
-                    <target>1.8</target>
+                    <source>${java.version}</source>
+                    <target>${java.version}</target>
                 </configuration>
             </plugin>
         </plugins>
