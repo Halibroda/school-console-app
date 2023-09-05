@@ -66,7 +66,7 @@ public class StatementManager {
         executeUpdate(String.format("INSERT INTO school.students (first_name, last_name) VALUES ('%s', '%s')",
                 firstName, lastName));
     }
-    
+
     public void insertStudentCourse(int studentId, int courseId) throws SQLException {
         executeUpdate(String.format("INSERT INTO school.students_courses (student_id, course_id) VALUES ('%s', '%s')",
                 studentId, courseId));
@@ -86,6 +86,7 @@ public class StatementManager {
             System.out.printf("%-4s|%s %n", resultSet.getString(1), resultSet.getString(2));
 
         }
+        statement.cancel();
     }
 
     public void dataFromCourses() throws SQLException {
@@ -97,6 +98,7 @@ public class StatementManager {
             System.out.printf("%-4s|%-16s|%s %n", resultSet.getString(1), resultSet.getString(2),
                     resultSet.getString(3));
         }
+        statement.cancel();
     }
 
     public void dataFromStudents() throws SQLException {
@@ -108,5 +110,20 @@ public class StatementManager {
             System.out.printf("%-4s|%-4s|%-10s|%s %n", resultSet.getString(1), resultSet.getString(2),
                     resultSet.getString(3), resultSet.getString(4));
         }
+        statement.cancel();
+    }
+
+    public void selectGroupsByStudentsNumber(String studentsNumber) throws SQLException {
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(String.format(
+                "SELECT group_name, COUNT(student_id) FROM school.groups "
+                + "RIGHT JOIN school.students ON school.groups.group_id = school.students.group_id "
+                + "GROUP BY group_name HAVING COUNT(student_id) < %s", studentsNumber));
+        System.out.println("Group ID|Student Number");
+        System.out.println("-----------------------");
+        while (resultSet.next()) {
+            System.out.printf("%-8s|%s %n", resultSet.getString(1), resultSet.getString(2));
+        }
+        statement.cancel();
     }
 }

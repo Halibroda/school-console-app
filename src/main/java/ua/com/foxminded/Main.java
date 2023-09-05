@@ -6,6 +6,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Random;
+import java.util.Scanner;
 
 public class Main {
 
@@ -25,11 +26,13 @@ public class Main {
             statementManager.insertCourse(course);
         }
 
+        int numberOfLatters = 26;
+        int numberOfDigits = 10;
         List<String> groups = new ArrayList<>();
         for (int i = 0; i < 10; i++) {
-            String group = Character.toString((char) (random.nextInt(26) + 'A'))
-                    + Character.toString((char) (random.nextInt(26) + 'A')) + "-" + Integer.toString(random.nextInt(10))
-                    + Integer.toString(random.nextInt(10));
+            String group = Character.toString((char) (random.nextInt(numberOfLatters) + 'A'))
+                    + Character.toString((char) (random.nextInt(numberOfLatters) + 'A')) + "-" + Integer.toString(random.nextInt(numberOfDigits))
+                    + Integer.toString(random.nextInt(numberOfDigits));
             groups.add(group);
             statementManager.insertGroup(group);
         }
@@ -41,6 +44,7 @@ public class Main {
         List<String> lastNames = Arrays.asList("Lynn", "Kaufman", "Compton", "Hunter", "Wheeler", "Rich", "Adams",
                 "Ayers", "Gross", "Gillespie", "Kane", "Mcknight", "Monroe", "Lewis", "Mosley", "Anthony", "Grimes",
                 "Schaefer", "Anderson", "Hodge");
+        
         int numberOfGroups = 10;
         int numberOfStudents = 200;
         int minStudentsPerGroup = 10;
@@ -77,9 +81,32 @@ public class Main {
             }
         }
 
-//        statementManager.dataFromGroups();
-//        statementManager.dataFromStudents();
-//        statementManager.dataFromCourses();
-
+        statementManager.dataFromGroups();
+        statementManager.dataFromStudents();
+        statementManager.dataFromCourses();
+        
+        System.out.println("Choose an option:");
+        System.out.println("a. Find all groups with less or equal students number");
+        System.out.println("b. Find all students related to the course with the given name");
+        System.out.println("c. Add a new student");
+        System.out.println("d. Delete a student by the STUDENT_ID");
+        System.out.println("e. Add a student to the course");
+        System.out.println("f. Remove the student from one of their courses");
+        System.out.println("Enter only latter (lovercase): ");
+        Scanner scanner = new Scanner(System.in);
+        String option = scanner.next();
+        if (option.equals("a")) {
+            System.out.println("Enter students number");
+            String studentsNumber = scanner.next();
+            statementManager.selectGroupsByStudentsNumber(studentsNumber);
+        }
+        
+    }
+    
+    static String readLine() {
+        Scanner scanner = new Scanner(System.in);
+        String text = scanner.next();
+        scanner.close();
+        return text;
     }
 }
