@@ -78,6 +78,11 @@ public class StatementManager {
         executeUpdate(String.format("DELETE FROM school.students WHERE student_id = %s",
                 studentId));
     }
+    
+    public void deleteStudentCourseById(int id) throws SQLException {
+        executeUpdate(String.format("DELETE FROM school.students_courses WHERE id = %s",
+                id));
+    }
 
     private int executeUpdate(String query) throws SQLException {
         Statement statement = connection.createStatement();
@@ -153,16 +158,16 @@ public class StatementManager {
     public void selectStudentCoursesByStudentId(int studentId) throws SQLException {
         Statement statement = connection.createStatement();
         ResultSet resultSet = statement.executeQuery(String.format(
-                "SELECT CONCAT(first_name, ' ', last_name) AS full_name, course_name from school.students_courses "
+                "SELECT id, CONCAT(first_name, ' ', last_name) AS full_name, course_name from school.students_courses "
                 + "JOIN school.students ON school.students.student_id = school.students_courses.student_id "
                 + "JOIN school.courses ON school.courses.course_id = school.students_courses.course_id "
                 + "WHERE school.students_courses.student_id = %s", studentId));
-        System.out.println("      Full name      |Course");
-        System.out.println("----------------------------");
+        System.out.println(" ID |      Full name      |Course");
+        System.out.println("--------------------------------");
         while (resultSet.next()) {
-            System.out.printf("%-21s|%s %n", resultSet.getString(1), resultSet.getString(2));
+            System.out.printf("%-4s|%-21s|%s %n", resultSet.getString(1), resultSet.getString(2), resultSet.getString(3));
         }
-        System.out.println("----------------------------");
+        System.out.println("---------------------------------");
         statement.cancel();
     }
 }

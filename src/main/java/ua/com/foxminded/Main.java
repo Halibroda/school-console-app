@@ -121,7 +121,13 @@ public class Main {
             statementManager.insertStudentCourse(studentId, courseId);
             statementManager.selectStudentCoursesByStudentId(studentId);
         } else if (option.equals("f")) {
-            
+            statementManager.dataFromStudents();
+            System.out.println("Write studentId:");
+            int studentId = scanner.nextInt();
+            statementManager.selectStudentCoursesByStudentId(studentId);
+            int id = scanner.nextInt();
+            statementManager.deleteStudentCourseById(id);
+            statementManager.selectStudentCoursesByStudentId(studentId);
         } else {
             System.out.println("Wrong latter");
         }
