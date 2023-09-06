@@ -71,12 +71,20 @@ public class StatementManager {
         executeUpdate(String.format("INSERT INTO school.students_courses (student_id, course_id) VALUES ('%s', '%s')",
                 studentId, courseId));
     }
+    
+    public void deleteStudentById(int studentId) throws SQLException {
+        executeUpdate(String.format("DELETE FROM school.students_courses WHERE student_id = %s",
+                studentId));
+        executeUpdate(String.format("DELETE FROM school.students WHERE student_id = %s",
+                studentId));
+    }
 
     private int executeUpdate(String query) throws SQLException {
         Statement statement = connection.createStatement();
         return statement.executeUpdate(query);
     }
-
+    //TODO add constants
+    
     public void dataFromGroups() throws SQLException {
         Statement statement = connection.createStatement();
         ResultSet resultSet = statement.executeQuery("SELECT * from school.groups");
@@ -113,7 +121,7 @@ public class StatementManager {
         statement.cancel();
     }
 
-    public void selectGroupsByStudentsNumber(String studentsNumber) throws SQLException {
+    public void selectGroupsByStudentsNumber(int studentsNumber) throws SQLException {
         Statement statement = connection.createStatement();
         ResultSet resultSet = statement.executeQuery(String.format(
                 "SELECT group_name, COUNT(student_id) FROM school.groups "
@@ -124,6 +132,37 @@ public class StatementManager {
         while (resultSet.next()) {
             System.out.printf("%-8s|%s %n", resultSet.getString(1), resultSet.getString(2));
         }
+        statement.cancel();
+    }
+    
+    public void selectStudentsByCourse(String course) throws SQLException {
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(String.format(
+                "SELECT CONCAT(first_name, ' ', last_name) AS full_name, course_name from school.students_courses "
+                + "JOIN school.students ON school.students.student_id = school.students_courses.student_id "
+                + "JOIN school.courses ON school.courses.course_id = school.students_courses.course_id "
+                + "WHERE course_name = '%s'", course));
+        System.out.println("      Full name      |Course");
+        System.out.println("----------------------------");
+        while (resultSet.next()) {
+            System.out.printf("%-21s|%s %n", resultSet.getString(1), resultSet.getString(2));
+        }
+        statement.cancel();
+    }
+    
+    public void selectStudentCoursesByStudentId(int studentId) throws SQLException {
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery(String.format(
+                "SELECT CONCAT(first_name, ' ', last_name) AS full_name, course_name from school.students_courses "
+                + "JOIN school.students ON school.students.student_id = school.students_courses.student_id "
+                + "JOIN school.courses ON school.courses.course_id = school.students_courses.course_id "
+                + "WHERE school.students_courses.student_id = %s", studentId));
+        System.out.println("      Full name      |Course");
+        System.out.println("----------------------------");
+        while (resultSet.next()) {
+            System.out.printf("%-21s|%s %n", resultSet.getString(1), resultSet.getString(2));
+        }
+        System.out.println("----------------------------");
         statement.cancel();
     }
 }

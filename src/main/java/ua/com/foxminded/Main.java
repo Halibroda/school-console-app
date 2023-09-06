@@ -21,22 +21,17 @@ public class Main {
 
         List<String> courses = Arrays.asList("Math", "Biology", "History", "Psychology", "Computer Science", "Physics",
                 "Chemistry", "English", "Geography", "Algebra");
-        System.out.println(courses.toString());
         for (String course : courses) {
             statementManager.insertCourse(course);
         }
 
         int numberOfLatters = 26;
         int numberOfDigits = 10;
-        List<String> groups = new ArrayList<>();
         for (int i = 0; i < 10; i++) {
-            String group = Character.toString((char) (random.nextInt(numberOfLatters) + 'A'))
+            statementManager.insertGroup(Character.toString((char) (random.nextInt(numberOfLatters) + 'A'))
                     + Character.toString((char) (random.nextInt(numberOfLatters) + 'A')) + "-" + Integer.toString(random.nextInt(numberOfDigits))
-                    + Integer.toString(random.nextInt(numberOfDigits));
-            groups.add(group);
-            statementManager.insertGroup(group);
+                    + Integer.toString(random.nextInt(numberOfDigits)));
         }
-        System.out.println(groups.toString());
 
         List<String> firstNames = Arrays.asList("Caleb", "Grant", "Shaun", "Jamir", "Gordon", "Nicholas", "Matthias",
                 "Kelton", "Grayson", "Brendan", "Fiona", "Katrina", "Jessie", "Destinee", "Maia", "Shannon", "Deja",
@@ -81,9 +76,9 @@ public class Main {
             }
         }
 
-        statementManager.dataFromGroups();
-        statementManager.dataFromStudents();
-        statementManager.dataFromCourses();
+//        statementManager.dataFromGroups();
+//        statementManager.dataFromStudents();
+//        statementManager.dataFromCourses();
         
         System.out.println("Choose an option:");
         System.out.println("a. Find all groups with less or equal students number");
@@ -96,9 +91,39 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         String option = scanner.next();
         if (option.equals("a")) {
-            System.out.println("Enter students number");
-            String studentsNumber = scanner.next();
+            System.out.println("Enter students number: ");
+            int studentsNumber = scanner.nextInt();
             statementManager.selectGroupsByStudentsNumber(studentsNumber);
+        } else if (option.equals("b")) {
+            System.out.println("Enter course: ");
+            String course = scanner.next();
+            course = course.substring(0, 1).toUpperCase() + course.substring(1).toLowerCase();
+            statementManager.selectStudentsByCourse(course);
+        } else if (option.equals("c")) {
+            System.out.println("Write first name:");
+            String firstName = scanner.next();
+            System.out.println("Write last name:");
+            String lastName = scanner.next();
+            statementManager.insertStudent(firstName, lastName);
+        } else if (option.equals("d")) {
+            statementManager.dataFromStudents();
+            System.out.println("Write studentId you want to delete:");
+            int studentId = scanner.nextInt();
+            statementManager.deleteStudentById(studentId);
+        } else if (option.equals("e")) {
+            statementManager.dataFromStudents();
+            System.out.println("Write studentId:");
+            int studentId = scanner.nextInt();
+            statementManager.selectStudentCoursesByStudentId(studentId);
+            statementManager.dataFromCourses();
+            System.out.println("Write courseId:");
+            int courseId = scanner.nextInt();
+            statementManager.insertStudentCourse(studentId, courseId);
+            statementManager.selectStudentCoursesByStudentId(studentId);
+        } else if (option.equals("f")) {
+            
+        } else {
+            System.out.println("Wrong latter");
         }
         
     }
