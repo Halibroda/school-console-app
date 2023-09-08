@@ -10,14 +10,12 @@ import java.util.Scanner;
 
 public class Main {
 
-    public static void main(String[] args) throws SQLException {
+    /*public static void main(String[] args) throws SQLException {
         Random random = new Random();
 
         StatementManager statementManager = new StatementManager();
         statementManager.dropExistingTables();
         statementManager.createTables();
-
-        // TODO use DAO pattern Deanery deanery = new Deanery();
 
         List<String> courses = Arrays.asList("Math", "Biology", "History", "Psychology", "Computer Science", "Physics",
                 "Chemistry", "English", "Geography", "Algebra");
@@ -75,10 +73,6 @@ public class Main {
                 statementManager.insertStudentCourse(i, courseId);
             }
         }
-
-//        statementManager.dataFromGroups();
-//        statementManager.dataFromStudents();
-//        statementManager.dataFromCourses();
         
         System.out.println("Choose an option:");
         System.out.println("a. Find all groups with less or equal students number");
@@ -139,5 +133,25 @@ public class Main {
         String text = scanner.next();
         scanner.close();
         return text;
+    }*/
+    
+    public static void main(String[] args) throws SQLException {
+        Random random = new Random();
+        
+        StudentDB studentDB = new StudentDB();
+        studentDB.drop();
+        studentDB.create();
+        List<String> firstNames = Arrays.asList("Caleb", "Grant", "Shaun", "Jamir", "Gordon", "Nicholas", "Matthias",
+                "Kelton", "Grayson", "Brendan", "Fiona", "Katrina", "Jessie", "Destinee", "Maia", "Shannon", "Deja",
+                "Carmen", "Carley", "Heidi");
+        List<String> lastNames = Arrays.asList("Lynn", "Kaufman", "Compton", "Hunter", "Wheeler", "Rich", "Adams",
+                "Ayers", "Gross", "Gillespie", "Kane", "Mcknight", "Monroe", "Lewis", "Mosley", "Anthony", "Grimes",
+                "Schaefer", "Anderson", "Hodge");
+        for (int i = 0; i < 200; i++) {
+            Student student = new Student(firstNames.get(random.nextInt(firstNames.size())),
+                    lastNames.get(random.nextInt(lastNames.size())));
+            studentDB.add(student);
+        }
+        studentDB.selectAll();
     }
 }
