@@ -6,16 +6,16 @@ public class Student {
     int groupId;
     String firstName;
     String lastName;
-    
+
     public Student(String firstName, String lastName) {
         this.firstName = firstName;
         this.lastName = lastName;
     }
-    
+
     public Student(int id) {
         this.id = id;
     }
-    
+
     public int getId() {
         return id;
     }
@@ -23,7 +23,7 @@ public class Student {
     public void setId(int id) {
         this.id = id;
     }
-    
+
     public int getGroupId() {
         return groupId;
     }

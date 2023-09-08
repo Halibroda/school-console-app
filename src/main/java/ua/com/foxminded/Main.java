@@ -9,6 +9,8 @@ import java.util.Random;
 import java.util.Scanner;
 
 public class Main {
+    
+    static Random random;
 
     /*public static void main(String[] args) throws SQLException {
         Random random = new Random();
@@ -136,8 +138,41 @@ public class Main {
     }*/
     
     public static void main(String[] args) throws SQLException {
-        Random random = new Random();
-        
+        random = new Random();
+        groups();
+        students();
+        courses();
+    }
+    
+    private static void groups() {
+        GroupDB groupDB = new GroupDB();
+        groupDB.drop();
+        groupDB.create();
+        int numberOfLatters = 26;
+        int numberOfDigits = 10;
+        for (int i = 0; i < 10; i++) {
+            Group group = new Group(Character.toString((char) (random.nextInt(numberOfLatters) + 'A'))
+                    + Character.toString((char) (random.nextInt(numberOfLatters) + 'A')) + "-" + Integer.toString(random.nextInt(numberOfDigits))
+                    + Integer.toString(random.nextInt(numberOfDigits)));
+            groupDB.add(group);
+        }
+        groupDB.selectAll();
+    }
+
+    private static void courses() {
+        CourseDB courseDB = new CourseDB();
+        courseDB.drop();
+        courseDB.create();
+        List<String> courses = Arrays.asList("Math", "Biology", "History", "Psychology", "Computer Science", "Physics",
+                "Chemistry", "English", "Geography", "Algebra");
+        for (String courseName : courses) {
+            Course course = new Course(courseName);
+            courseDB.add(course);
+        }
+        courseDB.selectAll();
+    }
+
+    private static void students() {
         StudentDB studentDB = new StudentDB();
         studentDB.drop();
         studentDB.create();
@@ -147,7 +182,31 @@ public class Main {
         List<String> lastNames = Arrays.asList("Lynn", "Kaufman", "Compton", "Hunter", "Wheeler", "Rich", "Adams",
                 "Ayers", "Gross", "Gillespie", "Kane", "Mcknight", "Monroe", "Lewis", "Mosley", "Anthony", "Grimes",
                 "Schaefer", "Anderson", "Hodge");
-        for (int i = 0; i < 200; i++) {
+        
+        int numberOfGroups = 10;
+        int numberOfStudents = 200;
+        int minStudentsPerGroup = 10;
+        int maxStudentsPerGroup = 30;
+        int remainingStudents = numberOfStudents;
+        int minStudentsAtLastIteration = 20;
+        int minStudentsAtPrelastIteration = 40;
+        for (int groupId = 1; groupId <= numberOfGroups; groupId++) {
+            int groupSize = random.nextInt(maxStudentsPerGroup - minStudentsPerGroup + 1) + minStudentsPerGroup;
+            if (remainingStudents < minStudentsAtLastIteration) {
+                groupSize = remainingStudents;
+            } else if (minStudentsAtLastIteration <= remainingStudents
+                    && remainingStudents < minStudentsAtPrelastIteration) {
+                groupSize = random.nextInt(remainingStudents - minStudentsAtLastIteration - 1) + minStudentsPerGroup;
+            }
+            for (int i = 0; i < groupSize; i++) {
+                Student student = new Student(firstNames.get(random.nextInt(firstNames.size())),
+                        lastNames.get(random.nextInt(lastNames.size())));
+                student.setGroupId(groupId);
+                studentDB.add(student);
+                remainingStudents--;
+            }
+        }
+        for (int i = 0; i < remainingStudents; i++) {
             Student student = new Student(firstNames.get(random.nextInt(firstNames.size())),
                     lastNames.get(random.nextInt(lastNames.size())));
             studentDB.add(student);
