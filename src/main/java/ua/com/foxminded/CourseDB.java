@@ -2,7 +2,7 @@ package ua.com.foxminded;
 
 import java.sql.*;
 
-public class CourseDB {
+public class CourseDB implements Deanery {
 
     Connection connection = null;
     PreparedStatement preparedStatement = null;
@@ -19,10 +19,9 @@ public class CourseDB {
 
     public void drop() {
         try {
-            String query = "DROP TABLE IF EXISTS school.courses CASCADE";
             connection = getConnection();
             statement = connection.createStatement();
-            statement.executeUpdate(query);
+            statement.executeUpdate("DROP TABLE IF EXISTS school.courses CASCADE");
         } catch (SQLException e) {
             e.printStackTrace();
         } finally {
@@ -43,11 +42,10 @@ public class CourseDB {
 
     public void create() {
         try {
-            String query = "CREATE TABLE school.courses"
-                    + "(course_id serial PRIMARY KEY, course_name text, course_description text)";
             connection = getConnection();
             statement = connection.createStatement();
-            statement.executeUpdate(query);
+            statement.executeUpdate("CREATE TABLE school.courses"
+                    + "(course_id serial PRIMARY KEY, course_name text, course_description text)");
         } catch (SQLException e) {
             e.printStackTrace();
         } finally {
@@ -64,11 +62,10 @@ public class CourseDB {
         }
     }
 
-    public void add(Course course) {
+    public void insert(Course course) {
         try {
-            String query = "INSERT INTO school.courses (course_name) VALUES (?)";
             connection = getConnection();
-            preparedStatement = connection.prepareStatement(query);
+            preparedStatement = connection.prepareStatement("INSERT INTO school.courses (course_name) VALUES (?)");
             preparedStatement.setString(1, course.getName());
             preparedStatement.executeUpdate();
         } catch (SQLException e) {
@@ -89,9 +86,9 @@ public class CourseDB {
 
     public void update(Course course) {
         try {
-            String query = "UPDATE school.courses SET course_description = ? WHERE course_name = ?";
             connection = getConnection();
-            preparedStatement = connection.prepareStatement(query);
+            preparedStatement = connection.prepareStatement("UPDATE school.courses "
+                    + "SET course_description = ? WHERE course_name = ?");
             preparedStatement.setString(1, course.getDescription());
             preparedStatement.setString(2, course.getName());
             preparedStatement.executeUpdate();
@@ -113,9 +110,8 @@ public class CourseDB {
 
     public void delete(int id) {
         try {
-            String query = "DELETE FROM school.courses WHERE id = ?";
             connection = getConnection();
-            preparedStatement = connection.prepareStatement(query);
+            preparedStatement = connection.prepareStatement("DELETE FROM school.courses WHERE id = ?");
             preparedStatement.setInt(1, id);
             preparedStatement.executeUpdate();
         } catch (SQLException e) {
@@ -136,9 +132,8 @@ public class CourseDB {
 
     public void selectAll() {
         try {
-            String query = "SELECT * from school.courses";
             connection = getConnection();
-            preparedStatement = connection.prepareStatement(query);
+            preparedStatement = connection.prepareStatement("SELECT * from school.courses");
             resultSet = preparedStatement.executeQuery();
             System.out.println(" ID |     Course     |Description");
             System.out.println("---------------------------------");

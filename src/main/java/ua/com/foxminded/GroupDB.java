@@ -2,7 +2,7 @@ package ua.com.foxminded;
 
 import java.sql.*;
 
-public class GroupDB {
+public class GroupDB implements Deanery {
 
     Connection connection = null;
     PreparedStatement preparedStatement = null;
@@ -19,10 +19,9 @@ public class GroupDB {
 
     public void drop() {
         try {
-            String query = "DROP TABLE IF EXISTS school.groups CASCADE";
             connection = getConnection();
             statement = connection.createStatement();
-            statement.executeUpdate(query);
+            statement.executeUpdate("DROP TABLE IF EXISTS school.groups CASCADE");
         } catch (SQLException e) {
             e.printStackTrace();
         } finally {
@@ -43,10 +42,9 @@ public class GroupDB {
 
     public void create() {
         try {
-            String query = "CREATE TABLE school.groups(group_id serial PRIMARY KEY, group_name text)";
             connection = getConnection();
             statement = connection.createStatement();
-            statement.executeUpdate(query);
+            statement.executeUpdate("CREATE TABLE school.groups(group_id serial PRIMARY KEY, group_name text)");
         } catch (SQLException e) {
             e.printStackTrace();
         } finally {
@@ -63,11 +61,10 @@ public class GroupDB {
         }
     }
 
-    public void add(Group group) {
+    public void insert(Group group) {
         try {
-            String query = "INSERT INTO school.groups (group_name) VALUES (?)";
             connection = getConnection();
-            preparedStatement = connection.prepareStatement(query);
+            preparedStatement = connection.prepareStatement("INSERT INTO school.groups (group_name) VALUES (?)");
             preparedStatement.setString(1, group.getName());
             preparedStatement.executeUpdate();
         } catch (SQLException e) {
@@ -88,9 +85,8 @@ public class GroupDB {
 
     public void delete(int id) {
         try {
-            String query = "DELETE FROM school.groups WHERE id = ?";
             connection = getConnection();
-            preparedStatement = connection.prepareStatement(query);
+            preparedStatement = connection.prepareStatement("DELETE FROM school.groups WHERE id = ?");
             preparedStatement.setInt(1, id);
             preparedStatement.executeUpdate();
         } catch (SQLException e) {
@@ -111,15 +107,42 @@ public class GroupDB {
 
     public void selectAll() {
         try {
-            String query = "SELECT * from school.groups";
             connection = getConnection();
-            preparedStatement = connection.prepareStatement(query);
+            preparedStatement = connection.prepareStatement("SELECT * from school.groups");
             resultSet = preparedStatement.executeQuery();
             System.out.println(" ID |Group");
             System.out.println("----------");
             while (resultSet.next()) {
                 System.out.printf("%-4s|%s %n", resultSet.getString(1), resultSet.getString(2));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (preparedStatement != null) {
+                    preparedStatement.close();
+                }
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+    }
 
+    public void selectByNumberOfStudents(int numberOfStudents) {
+        try {
+            connection = getConnection();
+            preparedStatement = connection.prepareStatement("SELECT group_name, COUNT(student_id) FROM school.groups "
+                    + "RIGHT JOIN school.students ON school.groups.group_id = school.students.group_id "
+                    + "GROUP BY group_name HAVING COUNT(student_id) < ?");
+            preparedStatement.setInt(1, numberOfStudents);
+            resultSet = preparedStatement.executeQuery();
+            System.out.println("Group ID|Student Number");
+            System.out.println("-----------------------");
+            while (resultSet.next()) {
+                System.out.printf("%-8s|%s %n", resultSet.getString(1), resultSet.getString(2));
             }
         } catch (SQLException e) {
             e.printStackTrace();

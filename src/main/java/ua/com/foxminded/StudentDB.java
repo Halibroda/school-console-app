@@ -2,7 +2,7 @@ package ua.com.foxminded;
 
 import java.sql.*;
 
-public class StudentDB {
+public class StudentDB implements Deanery {
 
     Connection connection = null;
     PreparedStatement preparedStatement = null;
@@ -19,10 +19,9 @@ public class StudentDB {
 
     public void drop() {
         try {
-            String query = "DROP TABLE IF EXISTS school.students CASCADE";
             connection = getConnection();
             statement = connection.createStatement();
-            statement.executeUpdate(query);
+            statement.executeUpdate("DROP TABLE IF EXISTS school.students CASCADE");
         } catch (SQLException e) {
             e.printStackTrace();
         } finally {
@@ -43,11 +42,10 @@ public class StudentDB {
 
     public void create() {
         try {
-            String query = "CREATE TABLE school.students"
-                    + "(student_id serial PRIMARY KEY, group_id integer REFERENCES school.groups(group_id), first_name text, last_name text)";
             connection = getConnection();
             statement = connection.createStatement();
-            statement.executeUpdate(query);
+            statement.executeUpdate("CREATE TABLE school.students (student_id serial PRIMARY KEY, "
+                    + "group_id integer REFERENCES school.groups(group_id), first_name text, last_name text)");
         } catch (SQLException e) {
             e.printStackTrace();
         } finally {
@@ -64,21 +62,19 @@ public class StudentDB {
         }
     }
 
-    public void add(Student student) {
+    public void insert(Student student) {
         try {
             connection = getConnection();
             if (student.getGroupId() != 0) {
-                String query = "INSERT INTO school.students (first_name, last_name, group_id) VALUES (?, ?, ?)";
-                preparedStatement = connection.prepareStatement(query);
-                preparedStatement.setString(1, student.getFirstName());
-                preparedStatement.setString(2, student.getLastName());
-                preparedStatement.setObject(3, student.getGroupId());
+                preparedStatement = connection.prepareStatement("INSERT INTO school.students "
+                        + "(first_name, last_name, group_id) VALUES (?, ?, ?)");
+                preparedStatement.setInt(3, student.getGroupId());
             } else {
-                String query = "INSERT INTO school.students (first_name, last_name) VALUES (?, ?)";
-                preparedStatement = connection.prepareStatement(query);
-                preparedStatement.setString(1, student.getFirstName());
-                preparedStatement.setString(2, student.getLastName());
+                preparedStatement = connection.prepareStatement("INSERT INTO school.students "
+                        + "(first_name, last_name) VALUES (?, ?)");
             }
+            preparedStatement.setString(1, student.getFirstName());
+            preparedStatement.setString(2, student.getLastName());
             preparedStatement.executeUpdate();
         } catch (SQLException e) {
             e.printStackTrace();
@@ -98,9 +94,8 @@ public class StudentDB {
 
     public void delete(int id) {
         try {
-            String query = "DELETE FROM school.students WHERE id = ?";
             connection = getConnection();
-            preparedStatement = connection.prepareStatement(query);
+            preparedStatement = connection.prepareStatement("DELETE FROM school.students WHERE student_id = ?");
             preparedStatement.setInt(1, id);
             preparedStatement.executeUpdate();
         } catch (SQLException e) {
@@ -121,15 +116,45 @@ public class StudentDB {
 
     public void selectAll() {
         try {
-            String query = "SELECT * from school.students";
             connection = getConnection();
-            preparedStatement = connection.prepareStatement(query);
+            preparedStatement = connection.prepareStatement("SELECT * from school.students");
             resultSet = preparedStatement.executeQuery();
             System.out.println(" ID |G ID|First Name|Last Name");
             System.out.println("----------------------------------");
             while (resultSet.next()) {
                 System.out.printf("%-4s|%-4s|%-10s|%s %n", resultSet.getString(1), resultSet.getString(2),
                         resultSet.getString(3), resultSet.getString(4));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (preparedStatement != null) {
+                    preparedStatement.close();
+                }
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+    
+    public void selectByCourse(String course) {
+        try {
+            connection = getConnection();
+            preparedStatement = connection.prepareStatement("SELECT CONCAT(first_name, ' ', last_name) AS full_name, "
+                    + "course_name from school.students_courses "
+                    + "JOIN school.students ON school.students.student_id = school.students_courses.student_id "
+                    + "JOIN school.courses ON school.courses.course_id = school.students_courses.course_id "
+                    + "WHERE course_name = ?");
+            preparedStatement.setString(1, course);
+            resultSet = preparedStatement.executeQuery();
+            System.out.println("      Full name      |Course");
+            System.out.println("----------------------------");
+            while (resultSet.next()) {
+                System.out.printf("%-21s|%s %n", resultSet.getString(1), resultSet.getString(2));
             }
         } catch (SQLException e) {
             e.printStackTrace();
