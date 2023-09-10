@@ -6,7 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-public class StudentCourseDB implements Deanery {
+public class StudentCourseDB implements School {
 
     Connection connection = null;
     PreparedStatement preparedStatement = null;

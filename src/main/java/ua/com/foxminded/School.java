@@ -1,6 +1,6 @@
 package ua.com.foxminded;
 
-public interface Deanery {
+public interface School {
     
     public void drop();
     public void create();

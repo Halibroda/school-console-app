@@ -2,7 +2,7 @@ package ua.com.foxminded;
 
 import java.sql.*;
 
-public class StudentDB implements Deanery {
+public class StudentDB implements School {
 
     Connection connection = null;
     PreparedStatement preparedStatement = null;
