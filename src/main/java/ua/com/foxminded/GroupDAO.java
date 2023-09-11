@@ -83,7 +83,7 @@ public class GroupDAO implements School {
         }
     }
 
-    public void delete(int id) {
+    public void deleteById(int id) {
         try {
             connection = getConnection();
             preparedStatement = connection.prepareStatement("DELETE FROM school.groups WHERE id = ?");

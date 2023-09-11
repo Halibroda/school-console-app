@@ -108,7 +108,7 @@ public class CourseDAO implements School {
         }
     }
 
-    public void delete(int id) {
+    public void deleteById(int id) {
         try {
             connection = getConnection();
             preparedStatement = connection.prepareStatement("DELETE FROM school.courses WHERE id = ?");

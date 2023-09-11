@@ -92,7 +92,7 @@ public class StudentDAO implements School {
         }
     }
 
-    public void delete(int id) {
+    public void deleteById(int id) {
         try {
             connection = getConnection();
             preparedStatement = connection.prepareStatement("DELETE FROM school.students WHERE student_id = ?");
@@ -141,7 +141,7 @@ public class StudentDAO implements School {
         }
     }
     
-    public void selectByCourse(String course) {
+    public void selectByCourseName(String courseName) {
         try {
             connection = getConnection();
             preparedStatement = connection.prepareStatement("SELECT CONCAT(first_name, ' ', last_name) AS full_name, "
@@ -149,7 +149,7 @@ public class StudentDAO implements School {
                     + "JOIN school.students ON school.students.student_id = school.students_courses.student_id "
                     + "JOIN school.courses ON school.courses.course_id = school.students_courses.course_id "
                     + "WHERE course_name = ?");
-            preparedStatement.setString(1, course);
+            preparedStatement.setString(1, courseName);
             resultSet = preparedStatement.executeQuery();
             System.out.println("      Full name      |Course");
             System.out.println("----------------------------");

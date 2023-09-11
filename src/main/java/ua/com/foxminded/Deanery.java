@@ -128,7 +128,7 @@ public class Deanery {
             String course = scanner.next();
             course = course.substring(0, 1).toUpperCase() + course.substring(1).toLowerCase();
             StudentDAO studentDAO = new StudentDAO();
-            studentDAO.selectByCourse(course);
+            studentDAO.selectByCourseName(course);
         } else if (option.equals("c")) {
             System.out.println("Write first name:");
             String firstName = scanner.next();
@@ -141,7 +141,7 @@ public class Deanery {
             studentDAO.selectAll();
             System.out.println("Write studentId you want to delete:");
             int studentId = scanner.nextInt();
-            studentDAO.delete(studentId);
+            studentDAO.deleteById(studentId);
         } else if (option.equals("e")) {
             StudentDAO studentDAO = new StudentDAO();
             studentDAO.selectAll();
@@ -164,7 +164,8 @@ public class Deanery {
             studentCourseDAO.selectByStudentId(studentId);
             System.out.println("Write courseId:");
             int courseId = scanner.nextInt();
-            studentCourseDAO.deleteByStudentIdAndCourseId(studentId, courseId);
+            StudentCourse studentCourse = new StudentCourse(studentId, courseId);
+            studentCourseDAO.deleteByStudentCourse(studentCourse);
             studentCourseDAO.selectByStudentId(studentId);
         } else {
             System.out.println("Wrong latter");

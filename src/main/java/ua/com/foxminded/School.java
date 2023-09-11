@@ -4,6 +4,6 @@ public interface School {
     
     public void drop();
     public void create();
-    public void delete(int id);
+    public void deleteById(int id);
     public void selectAll();
 }

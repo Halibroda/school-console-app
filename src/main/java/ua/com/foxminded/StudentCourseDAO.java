@@ -90,7 +90,7 @@ public class StudentCourseDAO implements School {
         }
     }
 
-    public void delete(int id) {
+    public void deleteById(int id) {
         try {
             connection = getConnection();
             preparedStatement = connection.prepareStatement("DELETE FROM school.students_courses WHERE id = ?");
@@ -112,12 +112,12 @@ public class StudentCourseDAO implements School {
         }
     }
     
-    public void deleteByStudentIdAndCourseId(int studentId, int courseId) {
+    public void deleteByStudentCourse(StudentCourse studentCourse) {
         try {
             connection = getConnection();
             preparedStatement = connection.prepareStatement("DELETE FROM school.students_courses WHERE student_id = ? AND course_id = ?");
-            preparedStatement.setInt(1, studentId);
-            preparedStatement.setInt(2, courseId);
+            preparedStatement.setInt(1, studentCourse.getStudentId());
+            preparedStatement.setInt(2, studentCourse.getCourseId());
             preparedStatement.executeUpdate();
         } catch (SQLException e) {
             e.printStackTrace();
