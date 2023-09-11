@@ -2,14 +2,14 @@ package ua.com.foxminded;
 
 import java.sql.*;
 
-public class GroupDAOJDBC implements GroupDAO {
+public class CourseDaoImpl implements CourseDAO {
 
     Connection connection = null;
     PreparedStatement preparedStatement = null;
     Statement statement = null;
     ResultSet resultSet = null;
 
-    public GroupDAOJDBC() {
+    public CourseDaoImpl() {
 
     }
 
@@ -21,7 +21,7 @@ public class GroupDAOJDBC implements GroupDAO {
         try {
             connection = getConnection();
             statement = connection.createStatement();
-            statement.executeUpdate("DROP TABLE IF EXISTS school.groups CASCADE");
+            statement.executeUpdate("DROP TABLE IF EXISTS school.courses CASCADE");
         } catch (SQLException e) {
             e.printStackTrace();
         } finally {
@@ -44,7 +44,8 @@ public class GroupDAOJDBC implements GroupDAO {
         try {
             connection = getConnection();
             statement = connection.createStatement();
-            statement.executeUpdate("CREATE TABLE school.groups(group_id serial PRIMARY KEY, group_name text)");
+            statement.executeUpdate("CREATE TABLE school.courses"
+                    + "(course_id serial PRIMARY KEY, course_name text, course_description text)");
         } catch (SQLException e) {
             e.printStackTrace();
         } finally {
@@ -61,11 +62,35 @@ public class GroupDAOJDBC implements GroupDAO {
         }
     }
 
-    public void insert(Group group) {
+    public void insert(Course course) {
         try {
             connection = getConnection();
-            preparedStatement = connection.prepareStatement("INSERT INTO school.groups (group_name) VALUES (?)");
-            preparedStatement.setString(1, group.getName());
+            preparedStatement = connection.prepareStatement("INSERT INTO school.courses (course_name) VALUES (?)");
+            preparedStatement.setString(1, course.getName());
+            preparedStatement.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (preparedStatement != null) {
+                    preparedStatement.close();
+                }
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    public void update(Course course) {
+        try {
+            connection = getConnection();
+            preparedStatement = connection.prepareStatement("UPDATE school.courses "
+                    + "SET course_description = ? WHERE course_name = ?");
+            preparedStatement.setString(1, course.getDescription());
+            preparedStatement.setString(2, course.getName());
             preparedStatement.executeUpdate();
         } catch (SQLException e) {
             e.printStackTrace();
@@ -86,7 +111,7 @@ public class GroupDAOJDBC implements GroupDAO {
     public void deleteById(int id) {
         try {
             connection = getConnection();
-            preparedStatement = connection.prepareStatement("DELETE FROM school.groups WHERE id = ?");
+            preparedStatement = connection.prepareStatement("DELETE FROM school.courses WHERE id = ?");
             preparedStatement.setInt(1, id);
             preparedStatement.executeUpdate();
         } catch (SQLException e) {
@@ -108,41 +133,13 @@ public class GroupDAOJDBC implements GroupDAO {
     public void selectAll() {
         try {
             connection = getConnection();
-            preparedStatement = connection.prepareStatement("SELECT * from school.groups");
+            preparedStatement = connection.prepareStatement("SELECT * from school.courses");
             resultSet = preparedStatement.executeQuery();
-            System.out.println(" ID |Group");
-            System.out.println("----------");
+            System.out.println(" ID |     Course     |Description");
+            System.out.println("---------------------------------");
             while (resultSet.next()) {
-                System.out.printf("%-4s|%s %n", resultSet.getString(1), resultSet.getString(2));
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        } finally {
-            try {
-                if (preparedStatement != null) {
-                    preparedStatement.close();
-                }
-                if (connection != null) {
-                    connection.close();
-                }
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
-        }
-    }
-
-    public void selectByNumberOfStudents(int numberOfStudents) {
-        try {
-            connection = getConnection();
-            preparedStatement = connection.prepareStatement("SELECT group_name, COUNT(student_id) FROM school.groups "
-                    + "RIGHT JOIN school.students ON school.groups.group_id = school.students.group_id "
-                    + "GROUP BY group_name HAVING COUNT(student_id) < ?");
-            preparedStatement.setInt(1, numberOfStudents);
-            resultSet = preparedStatement.executeQuery();
-            System.out.println("Group ID|Student Number");
-            System.out.println("-----------------------");
-            while (resultSet.next()) {
-                System.out.printf("%-8s|%s %n", resultSet.getString(1), resultSet.getString(2));
+                System.out.printf("%-4s|%-16s|%s %n", resultSet.getString(1), resultSet.getString(2),
+                        resultSet.getString(3));
             }
         } catch (SQLException e) {
             e.printStackTrace();

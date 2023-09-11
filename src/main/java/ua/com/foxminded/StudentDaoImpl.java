@@ -2,14 +2,14 @@ package ua.com.foxminded;
 
 import java.sql.*;
 
-public class StudentDAOJDBC implements StudentDAO {
+public class StudentDaoImpl implements StudentDAO {
 
     Connection connection = null;
     PreparedStatement preparedStatement = null;
     Statement statement = null;
     ResultSet resultSet = null;
 
-    public StudentDAOJDBC() {
+    public StudentDaoImpl() {
 
     }
 

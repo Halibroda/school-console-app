@@ -30,7 +30,7 @@ public class Deanery {
     }
 
     public void generateGroups() {
-        GroupDAO groupDAO = new GroupDAOJDBC();
+        GroupDAO groupDAO = new GroupDaoImpl();
         groupDAO.drop();
         groupDAO.create();
         int numberOfLatters = 26;
@@ -46,7 +46,7 @@ public class Deanery {
     }
 
     public void generateStudents() {
-        StudentDAO studentDAO = new StudentDAOJDBC();
+        StudentDAO studentDAO = new StudentDaoImpl();
         studentDAO.drop();
         studentDAO.create();
         int remainingStudents = NUMBER_OF_STUDENTS;
@@ -78,7 +78,7 @@ public class Deanery {
     }
 
     public void generateCourses() {
-        CourseDAO courseDAO = new CourseDAOJDBC();
+        CourseDAO courseDAO = new CourseDaoImpl();
         courseDAO.drop();
         courseDAO.create();
         for (String courseName : COURSES) {
@@ -89,7 +89,7 @@ public class Deanery {
     }
 
     public void generateStudentsCourses() {
-        StudentCourseDAO studentCourseDAO = new StudentCourseDAOJDBC();
+        StudentCourseDAO studentCourseDAO = new StudentCourseDaoImpl();
         studentCourseDAO.drop();
         studentCourseDAO.create();
         List<Integer> coursesIds = new ArrayList<>();
@@ -121,46 +121,46 @@ public class Deanery {
         if (option.equals("a")) {
             System.out.println("Enter students number: ");
             int maxNumberOfStudents = scanner.nextInt();
-            GroupDAO groupDAO = new GroupDAOJDBC();
+            GroupDAO groupDAO = new GroupDaoImpl();
             groupDAO.selectByNumberOfStudents(maxNumberOfStudents);
         } else if (option.equals("b")) {
             System.out.println("Enter course: ");
             String course = scanner.next();
             course = course.substring(0, 1).toUpperCase() + course.substring(1).toLowerCase();
-            StudentDAO studentDAO = new StudentDAOJDBC();
+            StudentDAO studentDAO = new StudentDaoImpl();
             studentDAO.selectByCourseName(course);
         } else if (option.equals("c")) {
             System.out.println("Write first name:");
             String firstName = scanner.next();
             System.out.println("Write last name:");
             String lastName = scanner.next();
-            StudentDAO studentDAO = new StudentDAOJDBC();
+            StudentDAO studentDAO = new StudentDaoImpl();
             studentDAO.insert(new Student(firstName, lastName));
         } else if (option.equals("d")) {
-            StudentDAO studentDAO = new StudentDAOJDBC();
+            StudentDAO studentDAO = new StudentDaoImpl();
             studentDAO.selectAll();
             System.out.println("Write studentId you want to delete:");
             int studentId = scanner.nextInt();
             studentDAO.deleteById(studentId);
         } else if (option.equals("e")) {
-            StudentDAO studentDAO = new StudentDAOJDBC();
+            StudentDAO studentDAO = new StudentDaoImpl();
             studentDAO.selectAll();
             System.out.println("Write studentId:");
             int studentId = scanner.nextInt();
-            StudentCourseDAO studentCourseDAO = new StudentCourseDAOJDBC();
+            StudentCourseDAO studentCourseDAO = new StudentCourseDaoImpl();
             studentCourseDAO.selectByStudentId(studentId);
-            CourseDAOJDBC courseDAOJDBC = new CourseDAOJDBC();
-            courseDAOJDBC.selectAll();
+            CourseDaoImpl courseDaoImpl = new CourseDaoImpl();
+            courseDaoImpl.selectAll();
             System.out.println("Write courseId:");
             int courseId = scanner.nextInt();
             studentCourseDAO.insert(new StudentCourse(studentId, courseId));
             studentCourseDAO.selectByStudentId(studentId);
         } else if (option.equals("f")) {
-            StudentDAO studentDAO = new StudentDAOJDBC();
+            StudentDAO studentDAO = new StudentDaoImpl();
             studentDAO.selectAll();
             System.out.println("Write studentId:");
             int studentId = scanner.nextInt();
-            StudentCourseDAO studentCourseDAO = new StudentCourseDAOJDBC();
+            StudentCourseDAO studentCourseDAO = new StudentCourseDaoImpl();
             studentCourseDAO.selectByStudentId(studentId);
             System.out.println("Write courseId:");
             int courseId = scanner.nextInt();
