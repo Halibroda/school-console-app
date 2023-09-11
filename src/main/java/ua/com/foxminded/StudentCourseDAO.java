@@ -6,14 +6,14 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-public class StudentCourseDB implements School {
+public class StudentCourseDAO implements School {
 
     Connection connection = null;
     PreparedStatement preparedStatement = null;
     Statement statement = null;
     ResultSet resultSet = null;
 
-    public StudentCourseDB() {
+    public StudentCourseDAO() {
 
     }
 

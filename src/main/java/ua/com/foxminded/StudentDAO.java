@@ -2,14 +2,14 @@ package ua.com.foxminded;
 
 import java.sql.*;
 
-public class GroupDB implements School {
+public class StudentDAO implements School {
 
     Connection connection = null;
     PreparedStatement preparedStatement = null;
     Statement statement = null;
     ResultSet resultSet = null;
 
-    public GroupDB() {
+    public StudentDAO() {
 
     }
 
@@ -21,7 +21,7 @@ public class GroupDB implements School {
         try {
             connection = getConnection();
             statement = connection.createStatement();
-            statement.executeUpdate("DROP TABLE IF EXISTS school.groups CASCADE");
+            statement.executeUpdate("DROP TABLE IF EXISTS school.students CASCADE");
         } catch (SQLException e) {
             e.printStackTrace();
         } finally {
@@ -44,7 +44,8 @@ public class GroupDB implements School {
         try {
             connection = getConnection();
             statement = connection.createStatement();
-            statement.executeUpdate("CREATE TABLE school.groups(group_id serial PRIMARY KEY, group_name text)");
+            statement.executeUpdate("CREATE TABLE school.students (student_id serial PRIMARY KEY, "
+                    + "group_id integer REFERENCES school.groups(group_id), first_name text, last_name text)");
         } catch (SQLException e) {
             e.printStackTrace();
         } finally {
@@ -61,11 +62,19 @@ public class GroupDB implements School {
         }
     }
 
-    public void insert(Group group) {
+    public void insert(Student student) {
         try {
             connection = getConnection();
-            preparedStatement = connection.prepareStatement("INSERT INTO school.groups (group_name) VALUES (?)");
-            preparedStatement.setString(1, group.getName());
+            if (student.getGroupId() != 0) {
+                preparedStatement = connection.prepareStatement("INSERT INTO school.students "
+                        + "(first_name, last_name, group_id) VALUES (?, ?, ?)");
+                preparedStatement.setInt(3, student.getGroupId());
+            } else {
+                preparedStatement = connection.prepareStatement("INSERT INTO school.students "
+                        + "(first_name, last_name) VALUES (?, ?)");
+            }
+            preparedStatement.setString(1, student.getFirstName());
+            preparedStatement.setString(2, student.getLastName());
             preparedStatement.executeUpdate();
         } catch (SQLException e) {
             e.printStackTrace();
@@ -86,7 +95,7 @@ public class GroupDB implements School {
     public void delete(int id) {
         try {
             connection = getConnection();
-            preparedStatement = connection.prepareStatement("DELETE FROM school.groups WHERE id = ?");
+            preparedStatement = connection.prepareStatement("DELETE FROM school.students WHERE student_id = ?");
             preparedStatement.setInt(1, id);
             preparedStatement.executeUpdate();
         } catch (SQLException e) {
@@ -108,12 +117,13 @@ public class GroupDB implements School {
     public void selectAll() {
         try {
             connection = getConnection();
-            preparedStatement = connection.prepareStatement("SELECT * from school.groups");
+            preparedStatement = connection.prepareStatement("SELECT * from school.students");
             resultSet = preparedStatement.executeQuery();
-            System.out.println(" ID |Group");
-            System.out.println("----------");
+            System.out.println(" ID |G ID|First Name|Last Name");
+            System.out.println("----------------------------------");
             while (resultSet.next()) {
-                System.out.printf("%-4s|%s %n", resultSet.getString(1), resultSet.getString(2));
+                System.out.printf("%-4s|%-4s|%-10s|%s %n", resultSet.getString(1), resultSet.getString(2),
+                        resultSet.getString(3), resultSet.getString(4));
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -130,19 +140,21 @@ public class GroupDB implements School {
             }
         }
     }
-
-    public void selectByNumberOfStudents(int numberOfStudents) {
+    
+    public void selectByCourse(String course) {
         try {
             connection = getConnection();
-            preparedStatement = connection.prepareStatement("SELECT group_name, COUNT(student_id) FROM school.groups "
-                    + "RIGHT JOIN school.students ON school.groups.group_id = school.students.group_id "
-                    + "GROUP BY group_name HAVING COUNT(student_id) < ?");
-            preparedStatement.setInt(1, numberOfStudents);
+            preparedStatement = connection.prepareStatement("SELECT CONCAT(first_name, ' ', last_name) AS full_name, "
+                    + "course_name from school.students_courses "
+                    + "JOIN school.students ON school.students.student_id = school.students_courses.student_id "
+                    + "JOIN school.courses ON school.courses.course_id = school.students_courses.course_id "
+                    + "WHERE course_name = ?");
+            preparedStatement.setString(1, course);
             resultSet = preparedStatement.executeQuery();
-            System.out.println("Group ID|Student Number");
-            System.out.println("-----------------------");
+            System.out.println("      Full name      |Course");
+            System.out.println("----------------------------");
             while (resultSet.next()) {
-                System.out.printf("%-8s|%s %n", resultSet.getString(1), resultSet.getString(2));
+                System.out.printf("%-21s|%s %n", resultSet.getString(1), resultSet.getString(2));
             }
         } catch (SQLException e) {
             e.printStackTrace();
