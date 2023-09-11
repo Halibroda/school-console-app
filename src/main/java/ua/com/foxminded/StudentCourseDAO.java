@@ -6,7 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-public class StudentCourseDAO implements School {
+public class StudentCourseDAO implements StudentCourseDAOInterface {
 
     Connection connection = null;
     PreparedStatement preparedStatement = null;

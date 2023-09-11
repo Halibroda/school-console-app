@@ -2,7 +2,7 @@ package ua.com.foxminded;
 
 import java.sql.*;
 
-public class StudentDAO implements School {
+public class StudentDAO implements StudentDAOInterface {
 
     Connection connection = null;
     PreparedStatement preparedStatement = null;
