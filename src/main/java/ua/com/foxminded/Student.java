@@ -1,19 +1,23 @@
 package ua.com.foxminded;
 
+import java.util.List;
+
 public class Student {
 
     int id;
     int groupId;
     String firstName;
     String lastName;
+    List<Integer> courseIds;
 
     public Student(String firstName, String lastName) {
         this.firstName = firstName;
         this.lastName = lastName;
     }
 
-    public Student(int id) {
+    public Student(int id, List<Integer> courseIds) {
         this.id = id;
+        this.courseIds = courseIds;
     }
 
     public int getId() {
@@ -46,5 +50,21 @@ public class Student {
 
     public void setLastName(String lastName) {
         this.lastName = lastName;
+    }
+    
+    public List<Integer> getCourseIds() {
+        return courseIds;
+    }
+
+    public void setCourseIds(List<Integer> courseIds) {
+        this.courseIds = courseIds;
+    }
+    
+    public void addCourseId(int courseId) {
+        this.courseIds.add(courseId);
+    }
+    
+    public void deleteCourseById(Integer courseId) {
+        this.courseIds.remove(courseId);
     }
 }

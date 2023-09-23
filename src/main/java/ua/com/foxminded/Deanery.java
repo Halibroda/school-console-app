@@ -45,6 +45,17 @@ public class Deanery {
         groupDAO.selectAll();
     }
 
+    public void generateCourses() {
+        CourseDAO courseDAO = new CourseDaoImpl();
+        courseDAO.drop();
+        courseDAO.create();
+        for (String courseName : COURSES) {
+            Course course = new Course(courseName);
+            courseDAO.insert(course);
+        }
+        courseDAO.selectAll();
+    }
+
     public void generateStudents() {
         StudentDAO studentDAO = new StudentDaoImpl();
         studentDAO.drop();
@@ -77,21 +88,8 @@ public class Deanery {
         studentDAO.selectAll();
     }
 
-    public void generateCourses() {
-        CourseDAO courseDAO = new CourseDaoImpl();
-        courseDAO.drop();
-        courseDAO.create();
-        for (String courseName : COURSES) {
-            Course course = new Course(courseName);
-            courseDAO.insert(course);
-        }
-        courseDAO.selectAll();
-    }
-
     public void generateStudentsCourses() {
-        StudentCourseDAO studentCourseDAO = new StudentCourseDaoImpl();
-        studentCourseDAO.drop();
-        studentCourseDAO.create();
+        StudentDAO studentDAO = new StudentDaoImpl();
         List<Integer> coursesIds = new ArrayList<>();
         for (int i = 1; i <= COURSES.size(); i++) {
             coursesIds.add(i);
@@ -100,11 +98,9 @@ public class Deanery {
             int numberOfCoursesPerStudent = random.nextInt(MAX_COURSES_PER_STUDENT) + 1;
             Collections.shuffle(coursesIds);
             List<Integer> randomCourseIds = coursesIds.subList(0, numberOfCoursesPerStudent);
-            for (Integer courseId : randomCourseIds) {
-                studentCourseDAO.insert(new StudentCourse(i, courseId));
-            }
+            studentDAO.insertCourses(new Student(i, randomCourseIds));
         }
-        studentCourseDAO.selectAll();
+        studentDAO.selectAll();
     }
 
     public void giveOptions() {
@@ -147,29 +143,26 @@ public class Deanery {
             studentDAO.selectAll();
             System.out.println("Write studentId:");
             int studentId = scanner.nextInt();
-            StudentCourseDAO studentCourseDAO = new StudentCourseDaoImpl();
-            studentCourseDAO.selectByStudentId(studentId);
+            studentDAO.selectCoursesByStudentId(studentId);
             CourseDaoImpl courseDaoImpl = new CourseDaoImpl();
             courseDaoImpl.selectAll();
             System.out.println("Write courseId:");
             int courseId = scanner.nextInt();
-            studentCourseDAO.insert(new StudentCourse(studentId, courseId));
-            studentCourseDAO.selectByStudentId(studentId);
+            studentDAO.insertCourses(new Student(studentId, Arrays.asList(courseId)));
+            studentDAO.selectCoursesByStudentId(studentId);
         } else if (option.equals("f")) {
             StudentDAO studentDAO = new StudentDaoImpl();
             studentDAO.selectAll();
             System.out.println("Write studentId:");
             int studentId = scanner.nextInt();
-            StudentCourseDAO studentCourseDAO = new StudentCourseDaoImpl();
-            studentCourseDAO.selectByStudentId(studentId);
+            studentDAO.selectCoursesByStudentId(studentId);
             System.out.println("Write courseId:");
             int courseId = scanner.nextInt();
-            StudentCourse studentCourse = new StudentCourse(studentId, courseId);
-            studentCourseDAO.deleteByStudentCourse(studentCourse);
-            studentCourseDAO.selectByStudentId(studentId);
+            studentDAO.deleteCourseByStudentIdAndCourseId(studentId, courseId);
+            studentDAO.selectCoursesByStudentId(studentId);
         } else {
             System.out.println("Wrong latter");
         }
-        scanner.close();
+        //scanner.close();
     }
 }
