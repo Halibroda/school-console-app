@@ -4,7 +4,7 @@ import java.sql.*;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class StudentDaoImpl implements StudentDAO {
+public class StudentDaoImpl implements StudentDao {
 
     Connection connection = null;
     PreparedStatement preparedStatement = null;

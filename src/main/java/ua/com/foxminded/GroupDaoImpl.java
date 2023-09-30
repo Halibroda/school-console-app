@@ -2,7 +2,7 @@ package ua.com.foxminded;
 
 import java.sql.*;
 
-public class GroupDaoImpl implements GroupDAO {
+public class GroupDaoImpl implements GroupDao {
 
     Connection connection = null;
     PreparedStatement preparedStatement = null;

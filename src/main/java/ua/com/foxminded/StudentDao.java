@@ -1,6 +1,6 @@
 package ua.com.foxminded;
 
-public interface StudentDAO {
+public interface StudentDao {
     public void drop();
     public void create();
     public void insert(Student student);
