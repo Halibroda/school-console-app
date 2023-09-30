@@ -163,6 +163,6 @@ public class Deanery {
         } else {
             System.out.println("Wrong latter");
         }
-        //scanner.close();
+        // scanner.close();
     }
 }
