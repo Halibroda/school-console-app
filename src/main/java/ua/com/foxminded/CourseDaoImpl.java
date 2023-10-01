@@ -1,9 +1,12 @@
 package ua.com.foxminded;
 
 import java.sql.*;
+import java.util.Collections;
 
 public class CourseDaoImpl implements CourseDao {
 
+    private static final String HYPHEN = "-";
+    
     Connection connection = null;
     PreparedStatement preparedStatement = null;
     Statement statement = null;
@@ -135,8 +138,9 @@ public class CourseDaoImpl implements CourseDao {
             connection = getConnection();
             preparedStatement = connection.prepareStatement("SELECT * from school.courses");
             resultSet = preparedStatement.executeQuery();
-            System.out.println(" ID |     Course     |Description");
-            System.out.println("---------------------------------");
+            String header = " ID |     Course     |Description";
+            System.out.println(header);
+            System.out.println(String.join("", Collections.nCopies(header.length() - 1, HYPHEN)));
             while (resultSet.next()) {
                 System.out.printf("%-4s|%-16s|%s %n", resultSet.getString(1), resultSet.getString(2),
                         resultSet.getString(3));

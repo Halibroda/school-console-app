@@ -1,8 +1,11 @@
 package ua.com.foxminded;
 
 import java.sql.*;
+import java.util.Collections;
 
 public class GroupDaoImpl implements GroupDao {
+    
+    private static final String HYPHEN = "-";
 
     Connection connection = null;
     PreparedStatement preparedStatement = null;
@@ -110,8 +113,9 @@ public class GroupDaoImpl implements GroupDao {
             connection = getConnection();
             preparedStatement = connection.prepareStatement("SELECT * from school.groups");
             resultSet = preparedStatement.executeQuery();
-            System.out.println(" ID |Group");
-            System.out.println("----------");
+            String header = " ID |Group";
+            System.out.println(header);
+            System.out.println(String.join("", Collections.nCopies(header.length() - 1, HYPHEN)));
             while (resultSet.next()) {
                 System.out.printf("%-4s|%s %n", resultSet.getString(1), resultSet.getString(2));
             }
@@ -139,8 +143,9 @@ public class GroupDaoImpl implements GroupDao {
                     + "GROUP BY group_name HAVING COUNT(student_id) < ?");
             preparedStatement.setInt(1, numberOfStudents);
             resultSet = preparedStatement.executeQuery();
-            System.out.println("Group ID|Student Number");
-            System.out.println("-----------------------");
+            String header = "Group ID|Student Number";
+            System.out.println(header);
+            System.out.println(String.join("", Collections.nCopies(header.length() - 1, HYPHEN)));
             while (resultSet.next()) {
                 System.out.printf("%-8s|%s %n", resultSet.getString(1), resultSet.getString(2));
             }

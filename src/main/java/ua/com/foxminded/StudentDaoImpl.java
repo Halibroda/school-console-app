@@ -1,10 +1,13 @@
 package ua.com.foxminded;
 
 import java.sql.*;
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
 public class StudentDaoImpl implements StudentDao {
+    
+    private static final String HYPHEN = "-";
 
     Connection connection = null;
     PreparedStatement preparedStatement = null;
@@ -196,8 +199,9 @@ public class StudentDaoImpl implements StudentDao {
             connection = getConnection();
             preparedStatement = connection.prepareStatement("SELECT * from school.students");
             resultSet = preparedStatement.executeQuery();
-            System.out.println(" ID |G ID|First Name|Last Name");
-            System.out.println("----------------------------------");
+            String header = " ID |G ID|First Name|Last Name";
+            System.out.println(header);
+            System.out.println(String.join("", Collections.nCopies(header.length() - 1, HYPHEN)));
             while (resultSet.next()) {
                 System.out.printf("%-4s|%-4s|%-10s|%s %n", resultSet.getString(1), resultSet.getString(2),
                         resultSet.getString(3), resultSet.getString(4));
@@ -228,8 +232,9 @@ public class StudentDaoImpl implements StudentDao {
                     + "WHERE course_name = ?");
             preparedStatement.setString(1, courseName);
             resultSet = preparedStatement.executeQuery();
-            System.out.println("      Full name      |Course");
-            System.out.println("----------------------------");
+            String header = "      Full name      |Course";
+            System.out.println(header);
+            System.out.println(String.join("", Collections.nCopies(header.length() - 1, HYPHEN)));
             while (resultSet.next()) {
                 System.out.printf("%-21s|%s %n", resultSet.getString(1), resultSet.getString(2));
             }
@@ -258,8 +263,9 @@ public class StudentDaoImpl implements StudentDao {
                     + "JOIN school.students ON school.students.student_id = school.students_courses.student_id "
                     + "JOIN school.courses ON school.courses.course_id = school.students_courses.course_id");
             resultSet = preparedStatement.executeQuery();
-            System.out.println(" ID |SID|      Full name      |GID|Course");
-            System.out.println("-----------------------------------------");
+            String header = " ID |SID|      Full name      |GID|Course";
+            System.out.println(header);
+            System.out.println(String.join("", Collections.nCopies(header.length() - 1, HYPHEN)));
             while (resultSet.next()) {
                 System.out.printf("%-4s|%-3s|%-21s|%-3s|%s %n", resultSet.getString(1), resultSet.getString(2),
                         resultSet.getString(3), resultSet.getString(4), resultSet.getString(5));
@@ -291,8 +297,9 @@ public class StudentDaoImpl implements StudentDao {
                             + "WHERE school.students_courses.student_id = ?");
             preparedStatement.setInt(1, studentId);
             resultSet = preparedStatement.executeQuery();
-            System.out.println(" ID |      Full name      |CID|Course");
-            System.out.println("-------------------------------------");
+            String header = " ID |      Full name      |CID|Course";
+            System.out.println(header);
+            System.out.println(String.join("", Collections.nCopies(header.length() - 1, HYPHEN)));
             while (resultSet.next()) {
                 System.out.printf("%-4s|%-21s|%-3s|%s %n", resultSet.getString(1), resultSet.getString(2),
                         resultSet.getString(3), resultSet.getString(4));
