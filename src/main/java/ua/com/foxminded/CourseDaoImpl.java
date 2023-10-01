@@ -10,7 +10,7 @@ public class CourseDaoImpl implements CourseDao {
     ResultSet resultSet = null;
 
     public CourseDaoImpl() {
-
+        
     }
 
     private Connection getConnection() throws SQLException {
@@ -87,8 +87,8 @@ public class CourseDaoImpl implements CourseDao {
     public void update(Course course) {
         try {
             connection = getConnection();
-            preparedStatement = connection.prepareStatement("UPDATE school.courses "
-                    + "SET course_description = ? WHERE course_name = ?");
+            preparedStatement = connection
+                    .prepareStatement("UPDATE school.courses " + "SET course_description = ? WHERE course_name = ?");
             preparedStatement.setString(1, course.getDescription());
             preparedStatement.setString(2, course.getName());
             preparedStatement.executeUpdate();
