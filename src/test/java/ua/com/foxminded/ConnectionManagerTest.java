@@ -7,6 +7,8 @@ import java.sql.SQLException;
 
 import org.junit.jupiter.api.Test;
 
+import ua.com.foxminded.dao.ConnectionManager;
+
 class ConnectionManagerTest {
 
     @Test

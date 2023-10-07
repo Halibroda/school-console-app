@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
 
+import ua.com.foxminded.domain.Student;
+
 class StudentDaoImplTest {
 
     @Test

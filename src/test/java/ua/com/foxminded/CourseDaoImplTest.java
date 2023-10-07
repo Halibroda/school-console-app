@@ -9,6 +9,10 @@ import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
+import ua.com.foxminded.dao.CourseDao;
+import ua.com.foxminded.dao.jdbc.JdbcCourseDao;
+import ua.com.foxminded.domain.Course;
+
 class CourseDaoImplTest {
 
     private static JdbcConnectionPool connectionPool;
@@ -66,7 +70,7 @@ class CourseDaoImplTest {
     void insert_insertCourse_courseInserted() throws SQLException {
         Course course = new Course("Math");
         
-        CourseDao courseDao = new CourseDaoImpl();
+        CourseDao courseDao = new JdbcCourseDao();
         courseDao.insert(course);
         
         Statement statement = connection.createStatement();

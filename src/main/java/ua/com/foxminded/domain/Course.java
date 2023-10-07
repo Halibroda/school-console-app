@@ -1,10 +1,10 @@
-package ua.com.foxminded;
+package ua.com.foxminded.domain;
 
 public class Course {
 
-    int id;
-    String name;
-    String description;
+    private int id;
+    private String name;
+    private String description;
     
     public Course(String name) {
         this.name = name;

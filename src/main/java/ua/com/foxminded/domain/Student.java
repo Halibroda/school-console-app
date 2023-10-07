@@ -1,14 +1,14 @@
-package ua.com.foxminded;
+package ua.com.foxminded.domain;
 
 import java.util.List;
 
 public class Student {
 
-    int id;
-    int groupId;
-    String firstName;
-    String lastName;
-    List<Integer> courseIds;
+    private int id;
+    private int groupId;
+    private String firstName;
+    private String lastName;
+    private List<Integer> courseIds;
 
     public Student(String firstName, String lastName) {
         this.firstName = firstName;

@@ -1,4 +1,4 @@
-package ua.com.foxminded;
+package ua.com.foxminded.domain;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -6,6 +6,13 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
+
+import ua.com.foxminded.dao.CourseDao;
+import ua.com.foxminded.dao.GroupDao;
+import ua.com.foxminded.dao.jdbc.JdbcCourseDao;
+import ua.com.foxminded.dao.jdbc.JdbcGroupDao;
+import ua.com.foxminded.dao.jdbc.JdbcStudentDao;
+import ua.com.foxminded.dao.StudentDao;
 
 public class Deanery {
 
@@ -30,7 +37,7 @@ public class Deanery {
     }
 
     public void generateGroups() {
-        GroupDao groupDao = new GroupDaoImpl();
+        GroupDao groupDao = new JdbcGroupDao();
         groupDao.drop();
         groupDao.create();
         int numberOfLatters = 26;
@@ -46,7 +53,7 @@ public class Deanery {
     }
 
     public void generateCourses() {
-        CourseDao courseDao = new CourseDaoImpl();
+        CourseDao courseDao = new JdbcCourseDao();
         courseDao.drop();
         courseDao.create();
         for (String courseName : COURSES) {
@@ -57,7 +64,7 @@ public class Deanery {
     }
 
     public void generateStudents() {
-        StudentDao studentDao = new StudentDaoImpl();
+        StudentDao studentDao = new JdbcStudentDao();
         studentDao.drop();
         studentDao.create();
         int remainingStudents = NUMBER_OF_STUDENTS;
@@ -89,7 +96,7 @@ public class Deanery {
     }
 
     public void generateStudentsCourses() {
-        StudentDao studentDao = new StudentDaoImpl();
+        StudentDao studentDao = new JdbcStudentDao();
         List<Integer> coursesIds = new ArrayList<>();
         for (int i = 1; i <= COURSES.size(); i++) {
             coursesIds.add(i);
@@ -117,41 +124,41 @@ public class Deanery {
         if (option.equals("a")) {
             System.out.println("Enter students number: ");
             int maxNumberOfStudents = scanner.nextInt();
-            GroupDao groupDao = new GroupDaoImpl();
+            GroupDao groupDao = new JdbcGroupDao();
             groupDao.selectByNumberOfStudents(maxNumberOfStudents);
         } else if (option.equals("b")) {
             System.out.println("Enter course: ");
             String course = scanner.next();
             course = course.substring(0, 1).toUpperCase() + course.substring(1).toLowerCase();
-            StudentDao studentDao = new StudentDaoImpl();
+            StudentDao studentDao = new JdbcStudentDao();
             studentDao.selectByCourseName(course);
         } else if (option.equals("c")) {
             System.out.println("Write first name:");
             String firstName = scanner.next();
             System.out.println("Write last name:");
             String lastName = scanner.next();
-            StudentDao studentDao = new StudentDaoImpl();
+            StudentDao studentDao = new JdbcStudentDao();
             studentDao.insert(new Student(firstName, lastName));
         } else if (option.equals("d")) {
-            StudentDao studentDao = new StudentDaoImpl();
+            StudentDao studentDao = new JdbcStudentDao();
             studentDao.selectAll();
             System.out.println("Write studentId you want to delete:");
             int studentId = scanner.nextInt();
             studentDao.deleteById(studentId);
         } else if (option.equals("e")) {
-            StudentDao studentDao = new StudentDaoImpl();
+            StudentDao studentDao = new JdbcStudentDao();
             studentDao.selectAll();
             System.out.println("Write studentId:");
             int studentId = scanner.nextInt();
             studentDao.selectCoursesByStudentId(studentId);
-            CourseDaoImpl courseDaoImpl = new CourseDaoImpl();
-            courseDaoImpl.selectAll();
+            JdbcCourseDao jdbcCourseDao = new JdbcCourseDao();
+            jdbcCourseDao.selectAll();
             System.out.println("Write courseId:");
             int courseId = scanner.nextInt();
             studentDao.insertCourses(new Student(studentId, Arrays.asList(courseId)));
             studentDao.selectCoursesByStudentId(studentId);
         } else if (option.equals("f")) {
-            StudentDao studentDao = new StudentDaoImpl();
+            StudentDao studentDao = new JdbcStudentDao();
             studentDao.selectAll();
             System.out.println("Write studentId:");
             int studentId = scanner.nextInt();

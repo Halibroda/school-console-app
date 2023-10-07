@@ -1,9 +1,9 @@
-package ua.com.foxminded;
+package ua.com.foxminded.domain;
 
 public class Group {
 
-    int id;
-    String name;
+    private int id;
+    private String name;
 
     public Group(String name) {
         this.name = name;
