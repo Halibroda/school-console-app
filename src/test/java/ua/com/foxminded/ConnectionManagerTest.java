@@ -15,8 +15,7 @@ class ConnectionManagerTest {
     void getConnection_createConnection_connected() {
         Connection connection = null;
         try {
-
-            ConnectionManager connectionManager = ConnectionManager.getInstance();
+            ConnectionManager connectionManager = new ConnectionManager();
             connection = connectionManager.getConnection();
             assertNotNull(connection);
             assertFalse(connection.isClosed());

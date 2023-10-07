@@ -5,8 +5,8 @@ import java.util.List;
 import ua.com.foxminded.domain.Student;
 
 public interface StudentDao {
-    void drop();
-    void create();
+//    void drop();
+//    void create();
     void insert(Student student);
     void insertCourses(Student student);
     void deleteById(int id);

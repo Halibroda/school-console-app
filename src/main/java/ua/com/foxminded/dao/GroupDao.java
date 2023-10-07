@@ -5,8 +5,8 @@ import java.util.List;
 import ua.com.foxminded.domain.Group;
 
 public interface GroupDao {
-    void drop();
-    void create();
+//    void drop();
+//    void create();
     void insert(Group group);
     void deleteById(int id);
     List<Group>  selectAll();
