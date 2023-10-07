@@ -16,11 +16,11 @@ public class JdbcGroupDao implements GroupDao {
 
     private static final String HYPHEN = "-";
 
-    private static final String INSERT = "INSERT INTO school.groups (group_name) VALUES (?)";
-    private static final String DELETE = "DELETE FROM school.groups WHERE id = ?";
-    private static final String SELECT = "SELECT * from school.groups";
-    private static final String SELECT_BY_STUDENT_NUMBER = "SELECT group_name, COUNT(student_id) FROM school.groups "
-            + "RIGHT JOIN school.students ON school.groups.group_id = school.students.group_id "
+    private static final String INSERT = "INSERT INTO groups (group_name) VALUES (?)";
+    private static final String DELETE = "DELETE FROM groups WHERE id = ?";
+    private static final String SELECT = "SELECT * from groups";
+    private static final String SELECT_BY_STUDENT_NUMBER = "SELECT group_name, COUNT(student_id) FROM groups "
+            + "RIGHT JOIN students ON groups.group_id = students.group_id "
             + "GROUP BY group_name HAVING COUNT(student_id) < ?";
 
     private ConnectionManager connectionManager = new ConnectionManager();
@@ -37,7 +37,7 @@ public class JdbcGroupDao implements GroupDao {
 //        try {
 //            Connection connection = getConnection();
 //            Statement statement = connection.createStatement();
-//            statement.executeUpdate("DROP TABLE IF EXISTS school.groups CASCADE");
+//            statement.executeUpdate("DROP TABLE IF EXISTS groups CASCADE");
 //        } catch (SQLException e) {
 //            e.printStackTrace();
 //        } finally {
@@ -60,7 +60,7 @@ public class JdbcGroupDao implements GroupDao {
 //        try {
 //            Connection connection = getConnection();
 //            Statement statement = connection.createStatement();
-//            statement.executeUpdate("CREATE TABLE school.groups(group_id serial PRIMARY KEY, group_name text)");
+//            statement.executeUpdate("CREATE TABLE groups(group_id serial PRIMARY KEY, group_name text)");
 //        } catch (SQLException e) {
 //            e.printStackTrace();
 //        } finally {

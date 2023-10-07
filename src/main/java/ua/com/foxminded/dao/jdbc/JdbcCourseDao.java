@@ -14,10 +14,10 @@ import ua.com.foxminded.domain.Course;
 
 public class JdbcCourseDao implements CourseDao {
 
-    private static final String INSERT = "INSERT INTO school.courses (course_name) VALUES (?)";
-    private static final String UPDATE = "UPDATE school.courses " + "SET course_description = ? WHERE course_name = ?";
-    private static final String DELETE = "DELETE FROM school.courses WHERE id = ?";
-    private static final String SELECT = "SELECT * from school.courses";
+    private static final String INSERT = "INSERT INTO courses (course_name) VALUES (?)";
+    private static final String UPDATE = "UPDATE courses SET course_description = ? WHERE course_name = ?";
+    private static final String DELETE = "DELETE FROM courses WHERE id = ?";
+    private static final String SELECT = "SELECT * from courses";
     private static final String HYPHEN = "-";
 
     private ConnectionManager connectionManager = new ConnectionManager();
@@ -34,7 +34,7 @@ public class JdbcCourseDao implements CourseDao {
 //        try {
 //            Connection connection = getConnection();
 //            Statement statement = connection.createStatement();
-//            statement.executeUpdate("DROP TABLE IF EXISTS school.courses CASCADE");
+//            statement.executeUpdate("DROP TABLE IF EXISTS courses CASCADE");
 //        } catch (SQLException e) {
 //            e.printStackTrace();
 //        } finally {
@@ -57,7 +57,7 @@ public class JdbcCourseDao implements CourseDao {
 //        try {
 //            Connection connection = getConnection();
 //            Statement statement = connection.createStatement();
-//            statement.executeUpdate("CREATE TABLE school.courses"
+//            statement.executeUpdate("CREATE TABLE courses"
 //                    + "(course_id serial PRIMARY KEY, course_name text, course_description text)");
 //        } catch (SQLException e) {
 //            e.printStackTrace();
