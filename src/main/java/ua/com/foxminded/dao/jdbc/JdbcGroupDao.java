@@ -33,50 +33,6 @@ public class JdbcGroupDao implements GroupDao {
         return connectionManager.getConnection();
     }
 
-//    public void drop() {
-//        try {
-//            Connection connection = getConnection();
-//            Statement statement = connection.createStatement();
-//            statement.executeUpdate("DROP TABLE IF EXISTS groups CASCADE");
-//        } catch (SQLException e) {
-//            e.printStackTrace();
-//        } finally {
-//            try {
-//                if (statement != null) {
-//                    statement.close();
-//                }
-//                if (connection != null) {
-//                    connection.close();
-//                }
-//            } catch (SQLException e) {
-//                e.printStackTrace();
-//            } catch (Exception e) {
-//                e.printStackTrace();
-//            }
-//        }
-//    }
-//
-//    public void create() {
-//        try {
-//            Connection connection = getConnection();
-//            Statement statement = connection.createStatement();
-//            statement.executeUpdate("CREATE TABLE groups(group_id serial PRIMARY KEY, group_name text)");
-//        } catch (SQLException e) {
-//            e.printStackTrace();
-//        } finally {
-//            try {
-//                if (statement != null) {
-//                    statement.close();
-//                }
-//                if (connection != null) {
-//                    connection.close();
-//                }
-//            } catch (SQLException e) {
-//                e.printStackTrace();
-//            }
-//        }
-//    }
-
     public void insert(Group group) {
         try {
             Connection connection = getConnection();

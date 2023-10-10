@@ -1,5 +1,7 @@
 package ua.com.foxminded.domain;
 
+import java.io.IOException;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -9,13 +11,14 @@ import java.util.Scanner;
 
 import ua.com.foxminded.dao.CourseDao;
 import ua.com.foxminded.dao.GroupDao;
+import ua.com.foxminded.dao.jdbc.DatabaseInitializer;
 import ua.com.foxminded.dao.jdbc.JdbcCourseDao;
 import ua.com.foxminded.dao.jdbc.JdbcGroupDao;
 import ua.com.foxminded.dao.jdbc.JdbcStudentDao;
 import ua.com.foxminded.dao.StudentDao;
 
 public class Deanery {
-
+    
     private static final List<String> COURSES = Arrays.asList("Math", "Biology", "History", "Psychology",
             "Computer Science", "Physics", "Chemistry", "English", "Geography", "Algebra");
     private static final List<String> FIRST_NAMES = Arrays.asList("Caleb", "Grant", "Shaun", "Jamir", "Gordon",
@@ -29,6 +32,8 @@ public class Deanery {
     private static final int MIN_STUDENTS_PER_GROUP = 10;
     private static final int MAX_STUDENTS_PER_GROUP = 30;
     private static final int MAX_COURSES_PER_STUDENT = 3;
+    
+    private DatabaseInitializer databaseInitializer = new DatabaseInitializer();
 
     static Random random = new Random();
 
@@ -36,10 +41,10 @@ public class Deanery {
 
     }
 
-    public void generateGroups() {
+    public void generateGroups() throws SQLException, IOException {
         GroupDao groupDao = new JdbcGroupDao();
-        groupDao.drop();
-        groupDao.create();
+        databaseInitializer.dropGroups();
+        databaseInitializer.createGroups();
         int numberOfLatters = 26;
         int numberOfDigits = 10;
         for (int i = 0; i < 10; i++) {
@@ -52,21 +57,27 @@ public class Deanery {
         groupDao.selectAll();
     }
 
-    public void generateCourses() {
+    public void generateCourses() throws SQLException, IOException {
         CourseDao courseDao = new JdbcCourseDao();
-        courseDao.drop();
-        courseDao.create();
+        databaseInitializer.dropCourses();
+        databaseInitializer.createCourses();
         for (String courseName : COURSES) {
             Course course = new Course(courseName);
             courseDao.insert(course);
         }
-        courseDao.selectAll();
+        List<Course> courses = courseDao.selectAll();
+        String header = " ID |     Course     |Description";
+        System.out.println(header);
+        System.out.println(String.join("", Collections.nCopies(header.length() - 1, "-")));
+        courses.stream().forEach(course -> {
+            System.out.printf("%-4s|%-16s|%s %n", course.getId(), course.getName(), course.getDescription());
+        });
     }
 
-    public void generateStudents() {
+    public void generateStudents() throws SQLException, IOException {
         StudentDao studentDao = new JdbcStudentDao();
-        studentDao.drop();
-        studentDao.create();
+        databaseInitializer.dropStudents();
+        databaseInitializer.createStudents();
         int remainingStudents = NUMBER_OF_STUDENTS;
         int minStudentsAtLastIteration = MIN_STUDENTS_PER_GROUP * 2;
         int minStudentsAtPrelastIteration = MIN_STUDENTS_PER_GROUP + MAX_STUDENTS_PER_GROUP;
@@ -110,7 +121,7 @@ public class Deanery {
         studentDao.selectAll();
     }
 
-    public void giveOptions() {
+    public void giveOptions() throws IOException, SQLException {
         System.out.println("Choose an option:");
         System.out.println("a. Find all groups with less or equal students number");
         System.out.println("b. Find all students related to the course with the given name");
@@ -152,7 +163,7 @@ public class Deanery {
             int studentId = scanner.nextInt();
             studentDao.selectCoursesByStudentId(studentId);
             JdbcCourseDao jdbcCourseDao = new JdbcCourseDao();
-            jdbcCourseDao.selectAll();
+            List<Course> courses = jdbcCourseDao.selectAll();//TODO add output
             System.out.println("Write courseId:");
             int courseId = scanner.nextInt();
             studentDao.insertCourses(new Student(studentId, Arrays.asList(courseId)));
