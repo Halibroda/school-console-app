@@ -1,14 +1,14 @@
 package ua.com.foxminded.dao;
 
+import java.io.IOException;
+import java.sql.SQLException;
 import java.util.List;
 
 import ua.com.foxminded.domain.Group;
 
 public interface GroupDao {
-//    void drop();
-//    void create();
-    void insert(Group group);
-    void deleteById(int id);
-    List<Group>  selectAll();
-    List<Group>  selectByNumberOfStudents(int maxNumberOfStudents);
+    void insert(Group group) throws IOException, SQLException;
+    void deleteById(int id) throws IOException, SQLException;
+    List<Group>  selectAll() throws IOException, SQLException;
+    List<Group>  selectByNumberOfStudents(int maxNumberOfStudents) throws IOException, SQLException;
 }

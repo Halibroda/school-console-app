@@ -54,7 +54,13 @@ public class Deanery {
                     + Integer.toString(random.nextInt(numberOfDigits)));
             groupDao.insert(group);
         }
-        groupDao.selectAll();
+        List<Group> groups = groupDao.selectAll();
+        String header = " ID |Group";
+        System.out.println(header);
+        System.out.println(String.join("", Collections.nCopies(header.length() - 1, "-")));
+        groups.stream().forEach(group -> {
+            System.out.printf("%-4s|%s %n", group.getId(), group.getName());
+        });
     }
 
     public void generateCourses() throws SQLException, IOException {
@@ -136,7 +142,7 @@ public class Deanery {
             System.out.println("Enter students number: ");
             int maxNumberOfStudents = scanner.nextInt();
             GroupDao groupDao = new JdbcGroupDao();
-            groupDao.selectByNumberOfStudents(maxNumberOfStudents);
+            List<Group> groups = groupDao.selectByNumberOfStudents(maxNumberOfStudents);//TODO add output
         } else if (option.equals("b")) {
             System.out.println("Enter course: ");
             String course = scanner.next();

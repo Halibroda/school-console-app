@@ -7,7 +7,7 @@ public class Main {
     
     public static void main(String[] args) throws SQLException, IOException {
         Deanery deanery = new Deanery();
-        //deanery.generateGroups();
+        deanery.generateGroups();
         deanery.generateCourses();
         //deanery.generateStudents();
         //deanery.generateStudentsCourses();

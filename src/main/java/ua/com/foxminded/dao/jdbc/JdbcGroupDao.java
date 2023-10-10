@@ -6,10 +6,13 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 
 import ua.com.foxminded.dao.ConnectionManager;
 import ua.com.foxminded.dao.GroupDao;
+import ua.com.foxminded.domain.Course;
 import ua.com.foxminded.domain.Group;
 
 public class JdbcGroupDao implements GroupDao {
@@ -33,81 +36,38 @@ public class JdbcGroupDao implements GroupDao {
         return connectionManager.getConnection();
     }
 
-    public void insert(Group group) {
-        try {
-            Connection connection = getConnection();
-            PreparedStatement preparedStatement = connection.prepareStatement(INSERT);
+    public void insert(Group group) throws IOException, SQLException {
+        try (Connection connection = getConnection();
+                PreparedStatement preparedStatement = connection.prepareStatement(INSERT)) {
             preparedStatement.setString(1, group.getName());
             preparedStatement.executeUpdate();
-        } catch (SQLException e) {
-            e.printStackTrace();
-        } finally {
-            try {
-                if (preparedStatement != null) {
-                    preparedStatement.close();
-                }
-                if (connection != null) {
-                    connection.close();
-                }
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
         }
     }
 
-    public void deleteById(int id) {
-        try {
-            Connection connection = getConnection();
-            PreparedStatement preparedStatement = connection.prepareStatement(DELETE);
+    public void deleteById(int id) throws IOException, SQLException {
+        try (Connection connection = getConnection();
+                PreparedStatement preparedStatement = connection.prepareStatement(DELETE)) {
             preparedStatement.setInt(1, id);
             preparedStatement.executeUpdate();
-        } catch (SQLException e) {
-            e.printStackTrace();
-        } finally {
-            try {
-                if (preparedStatement != null) {
-                    preparedStatement.close();
-                }
-                if (connection != null) {
-                    connection.close();
-                }
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
         }
     }
 
-    public void selectAll() {
-        try {
-            Connection connection = getConnection();
-            PreparedStatement preparedStatement = connection.prepareStatement(SELECT);
+    public List<Group> selectAll() throws IOException, SQLException{
+        List<Group> groups = new ArrayList<>();
+        try (Connection connection = getConnection();
+                PreparedStatement preparedStatement = connection.prepareStatement(SELECT)) {
             ResultSet resultSet = preparedStatement.executeQuery();
-            String header = " ID |Group";
-            System.out.println(header);
-            System.out.println(String.join("", Collections.nCopies(header.length() - 1, HYPHEN)));
             while (resultSet.next()) {
-                System.out.printf("%-4s|%s %n", resultSet.getString(1), resultSet.getString(2));
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        } finally {
-            try {
-                if (preparedStatement != null) {
-                    preparedStatement.close();
-                }
-                if (connection != null) {
-                    connection.close();
-                }
-            } catch (SQLException e) {
-                e.printStackTrace();
+                Group group = new Group(resultSet.getInt(1), resultSet.getString(2));
+                groups.add(group);
             }
         }
+        return groups;
     }
 
-    public void selectByNumberOfStudents(int numberOfStudents) {
-        try {
-            Connection connection = getConnection();
-            PreparedStatement preparedStatement = connection.prepareStatement(SELECT_BY_STUDENT_NUMBER);
+    public List<Group> selectByNumberOfStudents(int numberOfStudents) throws IOException, SQLException {
+        try (Connection connection = getConnection();
+                PreparedStatement preparedStatement = connection.prepareStatement(SELECT_BY_STUDENT_NUMBER)){
             preparedStatement.setInt(1, numberOfStudents);
             ResultSet resultSet = preparedStatement.executeQuery();
             String header = "Group ID|Student Number";
@@ -116,19 +76,7 @@ public class JdbcGroupDao implements GroupDao {
             while (resultSet.next()) {
                 System.out.printf("%-8s|%s %n", resultSet.getString(1), resultSet.getString(2));
             }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        } finally {
-            try {
-                if (preparedStatement != null) {
-                    preparedStatement.close();
-                }
-                if (connection != null) {
-                    connection.close();
-                }
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
         }
+        return null;//TODO rewrite output, add group name, think about type
     }
 }
