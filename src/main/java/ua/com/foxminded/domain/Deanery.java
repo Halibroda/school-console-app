@@ -99,7 +99,7 @@ public class Deanery {
                     LAST_NAMES.get(random.nextInt(LAST_NAMES.size())));
             studentDao.insertWithName(student);
         }
-        studentDao.selectAll();
+        studentDao.selectAll();//TODO
     }
 
     public void generateStudentsCourses() throws SQLException, IOException {
@@ -114,9 +114,11 @@ public class Deanery {
             int numberOfCoursesPerStudent = random.nextInt(MAX_COURSES_PER_STUDENT) + 1;
             Collections.shuffle(coursesIds);
             List<Integer> randomCourseIds = coursesIds.subList(0, numberOfCoursesPerStudent);
-            studentDao.insertCourses(new Student(i, randomCourseIds));
+            for (Integer courseId : randomCourseIds) {
+                studentDao.insertCourse(i, courseId);
+            }
         }
-        studentDao.selectAll();
+        studentDao.selectAll();//TODO
     }
 
     public void giveOptions() throws IOException, SQLException {
@@ -140,7 +142,7 @@ public class Deanery {
             String course = scanner.next();
             course = course.substring(0, 1).toUpperCase() + course.substring(1).toLowerCase();
             StudentDao studentDao = new JdbcStudentDao();
-            studentDao.selectByCourseName(course);
+            studentDao.selectByCourseName(course);//TODO
         } else if (option.equals("c")) {
             System.out.println("Write first name:");
             String firstName = scanner.next();
@@ -164,7 +166,7 @@ public class Deanery {
             formatter.formatCourses(courseDao.selectAll());
             System.out.println("Write courseId:");
             int courseId = scanner.nextInt();
-            studentDao.insertCourses(new Student(studentId, Arrays.asList(courseId)));
+            studentDao.insertCourse(studentId, courseId);
             studentDao.selectCoursesByStudentId(studentId);//TODO
         } else if (option.equals("f")) {
             StudentDao studentDao = new JdbcStudentDao();
