@@ -6,6 +6,7 @@ public class Student {
 
     private int id;
     private int groupId;
+    private int studentCourseId;
     private String firstName;
     private String lastName;
     private List<Integer> courseIds;
@@ -15,9 +16,18 @@ public class Student {
         this.lastName = lastName;
     }
 
-    public Student(int id, List<Integer> courseIds) {
+    public Student(int id, int groupId, String firstName, String lastName) {
         this.id = id;
-        this.courseIds = courseIds;
+        this.groupId = groupId;
+        this.firstName = firstName;
+        this.lastName = lastName;
+    }
+    
+    public Student(int id, String firstName, String lastName, int studentCourseId) {
+        this.id = id;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.studentCourseId = studentCourseId;
     }
 
     public int getId() {
@@ -34,6 +44,14 @@ public class Student {
 
     public void setGroupId(int groupId) {
         this.groupId = groupId;
+    }
+
+    public int getStudentCourseId() {
+        return studentCourseId;
+    }
+
+    public void setStudentCourseId(int studentCourseId) {
+        this.studentCourseId = studentCourseId;
     }
 
     public String getFirstName() {

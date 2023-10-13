@@ -11,8 +11,8 @@ public class Main {
         Deanery deanery = new Deanery();
         deanery.generateGroups();
         deanery.generateCourses();
-        //deanery.generateStudents();
-        //deanery.generateStudentsCourses();
-        //deanery.giveOptions();
+        deanery.generateStudents();
+        deanery.generateStudentsCourses();
+        deanery.giveOptions();
     }
 }

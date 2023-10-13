@@ -1,26 +1,25 @@
 package ua.com.foxminded.dao.jdbc;
 
-import java.sql.Statement;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.Collections;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
-import java.util.stream.Collectors;
+import java.util.Map;
 
 import ua.com.foxminded.dao.ConnectionManager;
 import ua.com.foxminded.dao.StudentDao;
+import ua.com.foxminded.domain.Course;
 import ua.com.foxminded.domain.Student;
 
 public class JdbcStudentDao implements StudentDao {
 
-    private static final String HYPHEN = "-";
-
     private static final String INSERT_WITH_GROUP = "INSERT INTO students(first_name, last_name, group_id) VALUES (?, ?, ?)";
-    private static final String INSERT = "INSERT INTO students(first_name, last_name) VALUES (?, ?)";
-    private static final String INSERT_COURSES = "INSERT INTO students_courses (student_id, course_id) VALUES (%s, %s);";
+    private static final String INSERT_WITH_NAME = "INSERT INTO students(first_name, last_name) VALUES (?, ?)";
+    private static final String INSERT_COURSES = "INSERT INTO students_courses (student_id, course_id) VALUES (?, ?);";
     private static final String DELETE = "DELETE FROM students WHERE student_id = ?";
     private static final String DELETE_COURSE = "DELETE FROM students_courses WHERE id = ?";
     private static final String DELETE_BY_STUDENT_AND_COURSE = "DELETE FROM students_courses WHERE student_id = ? AND course_id = ?";
@@ -28,15 +27,12 @@ public class JdbcStudentDao implements StudentDao {
     private static final String SELECT_BY_COURSE_NAME = "SELECT CONCAT(first_name, ' ', last_name) AS full_name, "
             + "course_name from students_courses "
             + "JOIN students ON students.student_id = students_courses.student_id "
-            + "JOIN courses ON courses.course_id = students_courses.course_id "
-            + "WHERE course_name = ?";
+            + "JOIN courses ON courses.course_id = students_courses.course_id WHERE course_name = ?";
     private static final String SELECT_ALL_COURSES = "SELECT id, students_courses.student_id, "
-            + "CONCAT(first_name, ' ', last_name) AS full_name, "
-            + "students_courses.course_id, course_name from students_courses "
+            + "first_name, last_name, students_courses.course_id, course_name from students_courses "
             + "JOIN students ON students.student_id = students_courses.student_id "
             + "JOIN courses ON courses.course_id = students_courses.course_id";
-    private static final String SELECT_COURSES_BY_STUDENT = "SELECT id, CONCAT(first_name, ' ', last_name) AS full_name, "
-            + "courses.course_id, course_name FROM students_courses "
+    private static final String SELECT_COURSES_BY_STUDENT = "SELECT courses.course_id, course_name FROM students_courses "
             + "JOIN students ON students.student_id = students_courses.student_id "
             + "JOIN courses ON courses.course_id = students_courses.course_id "
             + "WHERE students_courses.student_id = ?";
@@ -50,238 +46,108 @@ public class JdbcStudentDao implements StudentDao {
         return connectionManager.getConnection();
     }
 
-    public void insert(Student student) {
-        try {
-            Connection connection = getConnection();
-            PreparedStatement preparedStatement = null;
-            if (student.getGroupId() != 0) {
-                preparedStatement = connection.prepareStatement(INSERT_WITH_GROUP);
-                preparedStatement.setInt(3, student.getGroupId());
-            } else {
-                preparedStatement = connection.prepareStatement(INSERT);
-            }
+    public void insertWithName(Student student) throws SQLException, IOException {
+        try (Connection connection = getConnection();
+                PreparedStatement preparedStatement = connection.prepareStatement(INSERT_WITH_NAME);) {
             preparedStatement.setString(1, student.getFirstName());
             preparedStatement.setString(2, student.getLastName());
             preparedStatement.executeUpdate();
-        } catch (SQLException e) {
-            e.printStackTrace();
-        } finally {
-            try {
-                if (preparedStatement != null) {
-                    preparedStatement.close();
-                }
-                if (connection != null) {
-                    connection.close();
-                }
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
         }
     }
-
-    public void insertCourses(Student student) {
-        try {
-            Connection connection = getConnection();
-            List<Integer> courseIds = student.getCourseIds();
-            int studentId = student.getId();
-            String statementString = courseIds.stream()
-                    .map(courseId -> String.format(INSERT_COURSES, studentId, courseId))
-                    .collect(Collectors.joining("\n"));
-            PreparedStatement preparedStatement = connection.prepareStatement(statementString);
+    
+    public void insertWithGroup(Student student) throws SQLException, IOException {
+        try (Connection connection = getConnection();
+                PreparedStatement preparedStatement = connection.prepareStatement(INSERT_WITH_GROUP)) {
+            preparedStatement.setInt(3, student.getGroupId());
+            preparedStatement.setString(1, student.getFirstName());
+            preparedStatement.setString(2, student.getLastName());
             preparedStatement.executeUpdate();
-        } catch (SQLException e) {
-            e.printStackTrace();
-        } finally {
-            try {
-                if (preparedStatement != null) {
-                    preparedStatement.close();
-                }
-                if (connection != null) {
-                    connection.close();
-                }
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
         }
     }
 
-    public void deleteById(int id) {
-        try {
-            Connection connection = getConnection();
-            PreparedStatement preparedStatement = connection.prepareStatement(DELETE);
-            preparedStatement.setInt(1, id);
-            preparedStatement.executeUpdate();
-        } catch (SQLException e) {
-            e.printStackTrace();
-        } finally {
-            try {
-                if (preparedStatement != null) {
-                    preparedStatement.close();
-                }
-                if (connection != null) {
-                    connection.close();
-                }
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
-        }
-    }
-
-    public void deleteCourseById(int id) {
-        try {
-            Connection connection = getConnection();
-            PreparedStatement preparedStatement = connection.prepareStatement(DELETE_COURSE);
-            preparedStatement.setInt(1, id);
-            preparedStatement.executeUpdate();
-        } catch (SQLException e) {
-            e.printStackTrace();
-        } finally {
-            try {
-                if (preparedStatement != null) {
-                    preparedStatement.close();
-                }
-                if (connection != null) {
-                    connection.close();
-                }
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
-        }
-    }
-
-    public void deleteCourseByStudentIdAndCourseId(int studentId, int courseId) {
-        try {
-            Connection connection = getConnection();
-            PreparedStatement preparedStatement = connection.prepareStatement(DELETE_BY_STUDENT_AND_COURSE);
+    public void insertCourse(int studentId, int courseId) throws SQLException, IOException {
+        try (Connection connection = getConnection();
+                PreparedStatement preparedStatement = connection.prepareStatement(INSERT_COURSES)) {
             preparedStatement.setInt(1, studentId);
             preparedStatement.setInt(2, courseId);
             preparedStatement.executeUpdate();
-        } catch (SQLException e) {
-            e.printStackTrace();
-        } finally {
-            try {
-                if (preparedStatement != null) {
-                    preparedStatement.close();
-                }
-                if (connection != null) {
-                    connection.close();
-                }
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
         }
     }
 
-    public void selectAll() {
-        try {
-            Connection connection = getConnection();
-            PreparedStatement preparedStatement = connection.prepareStatement(SELECT);
+    public void deleteById(int id) throws SQLException, IOException {
+        try (Connection connection = getConnection();
+                PreparedStatement preparedStatement = connection.prepareStatement(DELETE)) {
+            preparedStatement.setInt(1, id);
+            preparedStatement.executeUpdate();
+        }
+    }
+
+    public void deleteCourseById(int id) throws SQLException, IOException {
+        try (Connection connection = getConnection();
+                PreparedStatement preparedStatement = connection.prepareStatement(DELETE_COURSE)) {
+            preparedStatement.setInt(1, id);
+            preparedStatement.executeUpdate();
+        }
+    }
+
+    public void deleteCourseByStudentIdAndCourseId(int studentId, int courseId) throws SQLException, IOException {
+        try (Connection connection = getConnection();
+                PreparedStatement preparedStatement = connection.prepareStatement(DELETE_BY_STUDENT_AND_COURSE)) {
+            preparedStatement.setInt(1, studentId);
+            preparedStatement.setInt(2, courseId);
+            preparedStatement.executeUpdate();
+        }
+    }
+
+    public List<Student> selectAll() throws SQLException, IOException {
+        List<Student> students = new ArrayList<>();
+        try (Connection connection = getConnection();
+                PreparedStatement preparedStatement = connection.prepareStatement(SELECT)) {
             ResultSet resultSet = preparedStatement.executeQuery();
-            String header = " ID |G ID|First Name|Last Name";
-            System.out.println(header);
-            System.out.println(String.join("", Collections.nCopies(header.length() - 1, HYPHEN)));
             while (resultSet.next()) {
-                System.out.printf("%-4s|%-4s|%-10s|%s %n", resultSet.getString(1), resultSet.getString(2),
-                        resultSet.getString(3), resultSet.getString(4));
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        } finally {
-            try {
-                if (preparedStatement != null) {
-                    preparedStatement.close();
-                }
-                if (connection != null) {
-                    connection.close();
-                }
-            } catch (SQLException e) {
-                e.printStackTrace();
+                students.add(new Student(resultSet.getInt(1), resultSet.getInt(2),
+                        resultSet.getString(3), resultSet.getString(4)));
             }
         }
+        return students;
     }
 
-    public void selectByCourseName(String courseName) {
-        try {
-            Connection connection = getConnection();
-            PreparedStatement preparedStatement = connection.prepareStatement(SELECT_BY_COURSE_NAME);
+    public List<Student> selectByCourseName(String courseName) throws SQLException, IOException {
+        List<Student> students = new ArrayList<>();
+        try (Connection connection = getConnection();
+                PreparedStatement preparedStatement = connection.prepareStatement(SELECT_BY_COURSE_NAME)) {
             preparedStatement.setString(1, courseName);
             ResultSet resultSet = preparedStatement.executeQuery();
-            String header = "      Full name      |Course";
-            System.out.println(header);
-            System.out.println(String.join("", Collections.nCopies(header.length() - 1, HYPHEN)));
             while (resultSet.next()) {
-                System.out.printf("%-21s|%s %n", resultSet.getString(1), resultSet.getString(2));
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        } finally {
-            try {
-                if (preparedStatement != null) {
-                    preparedStatement.close();
-                }
-                if (connection != null) {
-                    connection.close();
-                }
-            } catch (SQLException e) {
-                e.printStackTrace();
+                students.add(new Student(resultSet.getString(1), resultSet.getString(2)));
             }
         }
+        return students;
     }
 
-    public void selectAllCourses() {
-        try {
-            Connection connection = getConnection();
-            PreparedStatement preparedStatement = connection.prepareStatement(SELECT_ALL_COURSES);
+    public Map<Student, Course> selectAllCourses() throws SQLException, IOException {
+        Map<Student, Course> studentToCourse = new HashMap<>();
+        try (Connection connection = getConnection();
+                PreparedStatement preparedStatement = connection.prepareStatement(SELECT_ALL_COURSES)) {
             ResultSet resultSet = preparedStatement.executeQuery();
-            String header = " ID |SID|      Full name      |GID|Course";
-            System.out.println(header);
-            System.out.println(String.join("", Collections.nCopies(header.length() - 1, HYPHEN)));
             while (resultSet.next()) {
-                System.out.printf("%-4s|%-3s|%-21s|%-3s|%s %n", resultSet.getString(1), resultSet.getString(2),
-                        resultSet.getString(3), resultSet.getString(4), resultSet.getString(5));
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        } finally {
-            try {
-                if (preparedStatement != null) {
-                    preparedStatement.close();
-                }
-                if (connection != null) {
-                    connection.close();
-                }
-            } catch (SQLException e) {
-                e.printStackTrace();
+                studentToCourse.put(new Student(resultSet.getInt(2), resultSet.getString(3), resultSet.getString(4), resultSet.getInt(1)), 
+                        new Course(resultSet.getInt(5), resultSet.getString(6)));
             }
         }
+        return studentToCourse;
     }
 
-    public void selectCoursesByStudentId(int studentId) {
-        try {
-            Connection connection = getConnection();
-            PreparedStatement preparedStatement = connection.prepareStatement(SELECT_COURSES_BY_STUDENT);
+    public List<Course> selectCoursesByStudentId(int studentId) throws SQLException, IOException {
+        List<Course> courses = new ArrayList<>();
+        try (Connection connection = getConnection();
+                PreparedStatement preparedStatement = connection.prepareStatement(SELECT_COURSES_BY_STUDENT)) {
             preparedStatement.setInt(1, studentId);
             ResultSet resultSet = preparedStatement.executeQuery();
-            String header = " ID |      Full name      |CID|Course";
-            System.out.println(header);
-            System.out.println(String.join("", Collections.nCopies(header.length() - 1, HYPHEN)));
             while (resultSet.next()) {
-                System.out.printf("%-4s|%-21s|%-3s|%s %n", resultSet.getString(1), resultSet.getString(2),
-                        resultSet.getString(3), resultSet.getString(4));
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        } finally {
-            try {
-                if (preparedStatement != null) {
-                    preparedStatement.close();
-                }
-                if (connection != null) {
-                    connection.close();
-                }
-            } catch (SQLException e) {
-                e.printStackTrace();
+                courses.add(new Course(resultSet.getInt(1), resultSet.getString(2)));
             }
         }
+        return courses;
     }
 }

@@ -99,12 +99,12 @@ public class Deanery {
                     LAST_NAMES.get(random.nextInt(LAST_NAMES.size())));
             studentDao.insertWithName(student);
         }
-        studentDao.selectAll();//TODO
+        formatter.formatStudents(studentDao.selectAll());
     }
 
     public void generateStudentsCourses() throws SQLException, IOException {
-        databaseInitializer.dropStudents();
-        databaseInitializer.createStudents();
+        databaseInitializer.dropStudentsCourses();
+        databaseInitializer.createStudentsCourses();
         StudentDao studentDao = new JdbcStudentDao();
         List<Integer> coursesIds = new ArrayList<>();
         for (int i = 1; i <= COURSES.size(); i++) {
@@ -118,7 +118,7 @@ public class Deanery {
                 studentDao.insertCourse(i, courseId);
             }
         }
-        studentDao.selectAll();//TODO
+        formatter.formatStudents(studentDao.selectAll());
     }
 
     public void giveOptions() throws IOException, SQLException {
@@ -142,7 +142,7 @@ public class Deanery {
             String course = scanner.next();
             course = course.substring(0, 1).toUpperCase() + course.substring(1).toLowerCase();
             StudentDao studentDao = new JdbcStudentDao();
-            studentDao.selectByCourseName(course);//TODO
+            formatter.formatStudents(studentDao.selectByCourseName(course));
         } else if (option.equals("c")) {
             System.out.println("Write first name:");
             String firstName = scanner.next();
@@ -152,32 +152,32 @@ public class Deanery {
             studentDao.insertWithName(new Student(firstName, lastName));
         } else if (option.equals("d")) {
             StudentDao studentDao = new JdbcStudentDao();
-            studentDao.selectAll();//TODO
+            formatter.formatStudents(studentDao.selectAll());
             System.out.println("Write studentId you want to delete:");
             int studentId = scanner.nextInt();
             studentDao.deleteById(studentId);
         } else if (option.equals("e")) {
             StudentDao studentDao = new JdbcStudentDao();
-            studentDao.selectAll();//TODO
+            formatter.formatStudents(studentDao.selectAll());
             System.out.println("Write studentId:");
             int studentId = scanner.nextInt();
-            studentDao.selectCoursesByStudentId(studentId);//TODO
+            formatter.formatCourses(studentDao.selectCoursesByStudentId(studentId));
             JdbcCourseDao courseDao = new JdbcCourseDao();
             formatter.formatCourses(courseDao.selectAll());
             System.out.println("Write courseId:");
             int courseId = scanner.nextInt();
             studentDao.insertCourse(studentId, courseId);
-            studentDao.selectCoursesByStudentId(studentId);//TODO
+            formatter.formatCourses(studentDao.selectCoursesByStudentId(studentId));
         } else if (option.equals("f")) {
             StudentDao studentDao = new JdbcStudentDao();
-            studentDao.selectAll();//TODO
+            formatter.formatStudents(studentDao.selectAll());
             System.out.println("Write studentId:");
             int studentId = scanner.nextInt();
-            studentDao.selectCoursesByStudentId(studentId);//TODO
+            formatter.formatCourses(studentDao.selectCoursesByStudentId(studentId));
             System.out.println("Write courseId:");
             int courseId = scanner.nextInt();
             studentDao.deleteCourseByStudentIdAndCourseId(studentId, courseId);
-            studentDao.selectCoursesByStudentId(studentId);//TODO
+            formatter.formatCourses(studentDao.selectCoursesByStudentId(studentId));
         } else {
             System.out.println("Wrong option");
         }
