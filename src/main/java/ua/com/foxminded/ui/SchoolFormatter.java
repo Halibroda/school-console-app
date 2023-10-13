@@ -35,13 +35,13 @@ public class SchoolFormatter {
         return result.toString();
     }
     
-    public String formatGroupsByNumberOfStudents(Map<Group, Integer> groupsToNumberOfStudent) {
+    public String formatGroupsByNumberOfStudents(Map<String, Integer> groupNameToNumberOfStudent) {
         StringBuilder result = new StringBuilder();
         String header = "Group|Student Number";
         result.append(header + NEW_LINE);
         result.append(String.join("", Collections.nCopies(header.length() - 1, HYPHEN)) + NEW_LINE);
-        for (Entry<Group, Integer> entry : groupsToNumberOfStudent.entrySet()) {
-            result.append(String.format("%-8s|%s", entry.getKey().getName(), entry.getValue()) + NEW_LINE);
+        for (Entry<String, Integer> entry : groupNameToNumberOfStudent.entrySet()) {
+            result.append(String.format("%-8s|%s", entry.getKey(), entry.getValue()) + NEW_LINE);
         }
         return result.toString();
     }

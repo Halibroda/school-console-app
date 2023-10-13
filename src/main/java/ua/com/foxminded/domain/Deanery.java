@@ -134,7 +134,7 @@ public class Deanery {
             System.out.println("Enter students number: ");
             int maxNumberOfStudents = scanner.nextInt();
             GroupDao groupDao = new JdbcGroupDao();
-            List<Group> groups = groupDao.selectByNumberOfStudents(maxNumberOfStudents);// TODO add output
+            formatter.formatGroupsByNumberOfStudents(groupDao.selectByNumberOfStudents(maxNumberOfStudents));
         } else if (option.equals("b")) {
             System.out.println("Enter course: ");
             String course = scanner.next();
@@ -150,34 +150,34 @@ public class Deanery {
             studentDao.insertWithName(new Student(firstName, lastName));
         } else if (option.equals("d")) {
             StudentDao studentDao = new JdbcStudentDao();
-            studentDao.selectAll();
+            studentDao.selectAll();//TODO
             System.out.println("Write studentId you want to delete:");
             int studentId = scanner.nextInt();
             studentDao.deleteById(studentId);
         } else if (option.equals("e")) {
             StudentDao studentDao = new JdbcStudentDao();
-            studentDao.selectAll();
+            studentDao.selectAll();//TODO
             System.out.println("Write studentId:");
             int studentId = scanner.nextInt();
-            studentDao.selectCoursesByStudentId(studentId);
-            JdbcCourseDao jdbcCourseDao = new JdbcCourseDao();
-            List<Course> courses = jdbcCourseDao.selectAll();// TODO add output
+            studentDao.selectCoursesByStudentId(studentId);//TODO
+            JdbcCourseDao courseDao = new JdbcCourseDao();
+            formatter.formatCourses(courseDao.selectAll());
             System.out.println("Write courseId:");
             int courseId = scanner.nextInt();
             studentDao.insertCourses(new Student(studentId, Arrays.asList(courseId)));
-            studentDao.selectCoursesByStudentId(studentId);
+            studentDao.selectCoursesByStudentId(studentId);//TODO
         } else if (option.equals("f")) {
             StudentDao studentDao = new JdbcStudentDao();
-            studentDao.selectAll();
+            studentDao.selectAll();//TODO
             System.out.println("Write studentId:");
             int studentId = scanner.nextInt();
-            studentDao.selectCoursesByStudentId(studentId);
+            studentDao.selectCoursesByStudentId(studentId);//TODO
             System.out.println("Write courseId:");
             int courseId = scanner.nextInt();
             studentDao.deleteCourseByStudentIdAndCourseId(studentId, courseId);
-            studentDao.selectCoursesByStudentId(studentId);
+            studentDao.selectCoursesByStudentId(studentId);//TODO
         } else {
-            System.out.println("Wrong latter");
+            System.out.println("Wrong option");
         }
         scanner.close();
     }

@@ -1,25 +1,20 @@
 package ua.com.foxminded.dao.jdbc;
 
-import java.sql.Statement;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import ua.com.foxminded.dao.ConnectionManager;
 import ua.com.foxminded.dao.GroupDao;
-import ua.com.foxminded.domain.Course;
 import ua.com.foxminded.domain.Group;
 
 public class JdbcGroupDao implements GroupDao {
-
-    private static final String HYPHEN = "-";
 
     private static final String INSERT = "INSERT INTO groups (group_name) VALUES (?)";
     private static final String DELETE = "DELETE FROM groups WHERE id = ?";
