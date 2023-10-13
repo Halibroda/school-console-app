@@ -14,11 +14,11 @@ public class DatabaseInitializer {
     private static final String DROP_COURSES = "DROP TABLE IF EXISTS courses CASCADE";
     private static final String CREATE_COURSES = "CREATE TABLE courses"
             + "(course_id serial PRIMARY KEY, course_name text, course_description text)";
-    private static final String DROP_STUDENTS = "DROP TABLE IF EXISTS students CASCADE;"
-            + "DROP TABLE IF EXISTS students_courses CASCADE";
+    private static final String DROP_STUDENTS = "DROP TABLE IF EXISTS students CASCADE;";
     private static final String CREATE_STUDENTS = "CREATE TABLE students (student_id serial PRIMARY KEY, "
-            + "group_id integer REFERENCES groups(group_id), first_name text, last_name text);"
-            + "CREATE TABLE students_courses (id serial PRIMARY KEY, "
+            + "group_id integer REFERENCES groups(group_id), first_name text, last_name text);";
+    private static final String DROP_STUDENTS_COURSES = "DROP TABLE IF EXISTS students_courses CASCADE";
+    private static final String CREATE_STUDENTS_COURSES = "CREATE TABLE students_courses (id serial PRIMARY KEY, "
             + "student_id integer REFERENCES students(student_id) ON DELETE CASCADE, "
             + "course_id integer REFERENCES courses(course_id))";
 
@@ -64,6 +64,18 @@ public class DatabaseInitializer {
     public void createStudents() throws SQLException, IOException {
         try (Connection connection = getConnection(); Statement statement = connection.createStatement()) {
             statement.executeUpdate(CREATE_STUDENTS);
+        }
+    }
+
+    public void dropStudentsCourses() throws SQLException, IOException {
+        try (Connection connection = getConnection(); Statement statement = connection.createStatement()) {
+            statement.executeUpdate(DROP_STUDENTS_COURSES);
+        }
+    }
+
+    public void createStudentsCourses() throws SQLException, IOException {
+        try (Connection connection = getConnection(); Statement statement = connection.createStatement()) {
+            statement.executeUpdate(CREATE_STUDENTS_COURSES);
         }
     }
 }

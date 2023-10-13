@@ -8,7 +8,9 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import ua.com.foxminded.dao.ConnectionManager;
 import ua.com.foxminded.dao.GroupDao;
@@ -65,18 +67,16 @@ public class JdbcGroupDao implements GroupDao {
         return groups;
     }
 
-    public List<Group> selectByNumberOfStudents(int numberOfStudents) throws IOException, SQLException {
+    public Map<String, Integer> selectByNumberOfStudents(int numberOfStudents) throws IOException, SQLException {
+        Map<String, Integer> groupsToNumberOfStudent = new HashMap<>();
         try (Connection connection = getConnection();
                 PreparedStatement preparedStatement = connection.prepareStatement(SELECT_BY_STUDENT_NUMBER)){
             preparedStatement.setInt(1, numberOfStudents);
             ResultSet resultSet = preparedStatement.executeQuery();
-            String header = "Group ID|Student Number";
-            System.out.println(header);
-            System.out.println(String.join("", Collections.nCopies(header.length() - 1, HYPHEN)));
             while (resultSet.next()) {
-                System.out.printf("%-8s|%s %n", resultSet.getString(1), resultSet.getString(2));
+                groupsToNumberOfStudent.put(resultSet.getString(1), resultSet.getInt(2));
             }
         }
-        return null;//TODO rewrite output, add group name, think about type
+        return groupsToNumberOfStudent;
     }
 }

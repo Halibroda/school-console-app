@@ -1,7 +1,9 @@
-package ua.com.foxminded.domain;
+package ua.com.foxminded.ui;
 
 import java.io.IOException;
 import java.sql.SQLException;
+
+import ua.com.foxminded.domain.Deanery;
 
 public class Main {
     
