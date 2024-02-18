@@ -16,7 +16,7 @@ public class JdbcCourseDao implements CourseDao {
 
     private static final String INSERT = "INSERT INTO courses (course_name) VALUES (?)";
     private static final String UPDATE = "UPDATE courses SET course_description = ? WHERE course_name = ?";
-    private static final String DELETE = "DELETE FROM courses WHERE id = ?";
+    private static final String DELETE = "DELETE FROM courses WHERE course_id = ?";
     private static final String SELECT = "SELECT * from courses";
 
     private ConnectionManager connectionManager = new ConnectionManager();

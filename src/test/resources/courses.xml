@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dataset>
+    <COURSES course_id='1' course_name='Math' course_description='' />
+    <COURSES course_id='2' course_name='Biology' course_description='' />
+    <COURSES course_id='3' course_name='History' course_description='' />
+    <COURSES course_id='4' course_name='Psychology' course_description='' />
+    <COURSES course_id='5' course_name='Computer Science' course_description='' />
+    <COURSES course_id='6' course_name='Physics' course_description='' />
+    <COURSES course_id='7' course_name='Chemistry' course_description='' />
+    <COURSES course_id='8' course_name='Geography' course_description='' />
+</dataset>

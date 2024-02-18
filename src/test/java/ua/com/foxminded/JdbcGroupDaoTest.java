@@ -4,18 +4,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
 
-class GroupDaoImplTest {
+class JdbcGroupDaoTest {
 
-    @Test
-    void drop_dropTable_tableDroped() {
-        fail("Not yet implemented");
-    }
-    
-    @Test
-    void create_createTable_tableCreated() {
-        fail("Not yet implemented");
-    }
-    
     @Test
     void insert_insertGroup_groupInserted() {
         fail("Not yet implemented");

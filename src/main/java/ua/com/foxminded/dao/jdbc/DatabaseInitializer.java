@@ -20,7 +20,7 @@ public class DatabaseInitializer {
     private static final String DROP_STUDENTS_COURSES = "DROP TABLE IF EXISTS students_courses CASCADE";
     private static final String CREATE_STUDENTS_COURSES = "CREATE TABLE students_courses (id serial PRIMARY KEY, "
             + "student_id integer REFERENCES students(student_id) ON DELETE CASCADE, "
-            + "course_id integer REFERENCES courses(course_id))";
+            + "course_id integer REFERENCES courses(course_id) ON DELETE CASCADE)";
 
     private ConnectionManager connectionManager = new ConnectionManager();
 

@@ -6,17 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import ua.com.foxminded.domain.Student;
 
-class StudentDaoImplTest {
-
-    @Test
-    void drop_dropTable_tableDroped() {
-        fail("Not yet implemented");
-    }
-
-    @Test
-    void create_createTable_tableCreated() {
-        fail("Not yet implemented");
-    }
+class JdbcStudentDaoTest {
 
     @Test
     void insert_insertStudent_studentInserted(Student student) {

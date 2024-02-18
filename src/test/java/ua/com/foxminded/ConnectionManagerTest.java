@@ -2,6 +2,7 @@ package ua.com.foxminded;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.io.IOException;
 import java.sql.Connection;
 import java.sql.SQLException;
 
@@ -12,15 +13,11 @@ import ua.com.foxminded.dao.ConnectionManager;
 class ConnectionManagerTest {
 
     @Test
-    void getConnection_createConnection_connected() {
-        Connection connection = null;
-        try {
-            ConnectionManager connectionManager = new ConnectionManager();
-            connection = connectionManager.getConnection();
+    void getConnection_createConnection_connected() throws SQLException, IOException {
+        ConnectionManager connectionManager = new ConnectionManager();
+        try (Connection connection = connectionManager.getConnection();) {
             assertNotNull(connection);
             assertFalse(connection.isClosed());
-        } catch (SQLException e) {
-            fail("Exception thrown: " + e.getMessage());
         }
     }
 }
