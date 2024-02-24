@@ -30,7 +30,7 @@ class JdbcCourseDaoTest {
     @BeforeEach
     protected void setUp() throws Exception {
         Properties properties = new Properties();
-        try (InputStream inputStream = getClass().getClassLoader().getResourceAsStream("testdb.properties")) {
+        try (InputStream inputStream = getClass().getClassLoader().getResourceAsStream("db.properties")) {
             properties.load(inputStream);
         }
         String url = properties.getProperty("jdbc.url");
@@ -51,7 +51,7 @@ class JdbcCourseDaoTest {
     
     @Test
     void insert_insertCourse_courseInserted() throws IOException, SQLException {
-        Course course = new Course(1, "Math", "Mathematics Course");
+        Course course = new Course("Inserted Course");
         CourseDao courseDao = new JdbcCourseDao();
         courseDao.insert(course);
         List<Course> courses = courseDao.selectAll();
