@@ -17,7 +17,7 @@ import ua.com.foxminded.domain.Group;
 public class JdbcGroupDao implements GroupDao {
 
     private static final String INSERT = "INSERT INTO groups (group_name) VALUES (?)";
-    private static final String DELETE = "DELETE FROM groups WHERE id = ?";
+    private static final String DELETE = "DELETE FROM groups WHERE group_id = ?";
     private static final String SELECT = "SELECT * from groups";
     private static final String SELECT_BY_STUDENT_NUMBER = "SELECT group_name, COUNT(student_id) FROM groups "
             + "RIGHT JOIN students ON groups.group_id = students.group_id "

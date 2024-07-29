@@ -14,7 +14,7 @@ import ua.com.foxminded.domain.Course;
 
 public class JdbcCourseDao implements CourseDao {
 
-    private static final String INSERT = "INSERT INTO courses (course_name) VALUES (?)";
+    private static final String INSERT = "INSERT INTO courses (course_name, course_description) VALUES (?, ?)";
     private static final String UPDATE = "UPDATE courses SET course_description = ? WHERE course_name = ?";
     private static final String DELETE = "DELETE FROM courses WHERE course_id = ?";
     private static final String SELECT = "SELECT * from courses";
@@ -33,6 +33,7 @@ public class JdbcCourseDao implements CourseDao {
         try (Connection connection = getConnection();
                 PreparedStatement preparedStatement = connection.prepareStatement(INSERT)) {
             preparedStatement.setString(1, course.getName());
+            preparedStatement.setString(2, course.getDescription());
             preparedStatement.executeUpdate();
         }
     }

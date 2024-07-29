@@ -59,7 +59,6 @@ class DeaneryTest {
     
     @Test
     void generateStudents_studentNumberInGroups_studentNumberMoreThanTenLessThenThirty() throws IOException, SQLException  {
-        databaseInitializer.dropStudents();
         databaseInitializer.createStudents();
         deanery.generateStudents();
         StudentDao StudentDao = new JdbcStudentDao();
@@ -83,7 +82,6 @@ class DeaneryTest {
     
     @Test
     void generateGroups_numberOfGroups_lessThenElevenGroups() throws IOException, SQLException  {
-        databaseInitializer.dropGroups();
         databaseInitializer.createGroups();
         deanery.generateGroups();
         GroupDao groupDao = new JdbcGroupDao();
@@ -93,7 +91,6 @@ class DeaneryTest {
 
     @Test
     void generateCourses_numberOfCourses_tenCourses() throws IOException, SQLException  {
-        databaseInitializer.dropCourses();
         databaseInitializer.createCourses();
         deanery.generateCourses();
         CourseDao courseDao = new JdbcCourseDao();
@@ -103,7 +100,6 @@ class DeaneryTest {
     
     @Test
     void generateStudents_numberOfStudents_twoHundredStudents() throws IOException, SQLException  {
-        databaseInitializer.dropStudents();
         databaseInitializer.createStudents();
         deanery.generateStudents();
         StudentDao StudentDao = new JdbcStudentDao();
@@ -113,11 +109,8 @@ class DeaneryTest {
 
     @Test
     void generateStudentsCourses_numberOfStudentCourses_lessThanFour() throws IOException, SQLException  {
-        databaseInitializer.dropCourses();
         databaseInitializer.createCourses();
-        databaseInitializer.dropStudents();
         databaseInitializer.createStudents();
-        databaseInitializer.dropStudentsCourses();
         databaseInitializer.createStudentsCourses();
         deanery.generateCourses();
         deanery.generateStudents();
@@ -134,11 +127,8 @@ class DeaneryTest {
     
     @Test
     void generateStudentsCourses_numberOfStudents_twoHundredStudents() throws IOException, SQLException  {
-        databaseInitializer.dropCourses();
         databaseInitializer.createCourses();
-        databaseInitializer.dropStudents();
         databaseInitializer.createStudents();
-        databaseInitializer.dropStudentsCourses();
         databaseInitializer.createStudentsCourses();
         deanery.generateCourses();
         deanery.generateStudents();

@@ -9,12 +9,12 @@ import ua.com.foxminded.domain.Course;
 import ua.com.foxminded.domain.Group;
 import ua.com.foxminded.domain.Student;
 
-public class SchoolFormatter {
+public class DataFormatter {
 
     private static final String WHITESPACE = " ";
     private static final String HYPHEN = "-";
     private static final String NEW_LINE = System.lineSeparator();
-    
+
     public String formatCourses(List<Course> courses) {
         StringBuilder result = new StringBuilder();
         String header = " ID |     Course     |Description";
@@ -25,7 +25,7 @@ public class SchoolFormatter {
         });
         return result.toString();
     }
-    
+
     public String formatGroups(List<Group> groups) {
         StringBuilder result = new StringBuilder();
         String header = " ID |Group";
@@ -36,7 +36,7 @@ public class SchoolFormatter {
         });
         return result.toString();
     }
-    
+
     public String formatGroupsByNumberOfStudents(Map<String, Integer> groupNameToNumberOfStudent) {
         StringBuilder result = new StringBuilder();
         String header = "Group|Student Number";
@@ -47,7 +47,7 @@ public class SchoolFormatter {
         }
         return result.toString();
     }
-    
+
     public String formatStudents(List<Student> students) {
         StringBuilder result = new StringBuilder();
         String header = " ID |G ID|First Name|Last Name";
@@ -59,7 +59,7 @@ public class SchoolFormatter {
         }
         return result.toString();
     }
-    
+
     public String formatStudentsCourses(Map<Student, Course> studentToCourse) {
         StringBuilder result = new StringBuilder();
         String header = " ID |SID|      Full name      |СID|Course";
@@ -70,6 +70,20 @@ public class SchoolFormatter {
             Course course = entry.getValue();
             result.append(String.format("%-4s|%-3s|%-21s|%-3s|%s", student.getStudentCourseId(), student.getId(),
                     student.getFirstName() + WHITESPACE + student.getLastName(), course.getId(), course.getName()) + NEW_LINE);
+        }
+        return result.toString();
+    }
+
+    public String schedule(int studentId, List<Course> courses) {
+        StringBuilder result = new StringBuilder();
+        String header = " Mon |SID|   Course   |Description";
+        result.append(header + NEW_LINE);
+        result.append(String.join("", Collections.nCopies(header.length() - 1, HYPHEN)) + NEW_LINE);
+        int time = 10;
+        for (Course course : courses) {
+            result.append(String.format("%s AM|%-3s|%-12s|%s",time ,studentId,
+                course.getName(), course.getDescription()) + NEW_LINE);
+            time++;
         }
         return result.toString();
     }

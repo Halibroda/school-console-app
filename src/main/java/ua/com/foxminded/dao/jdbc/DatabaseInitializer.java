@@ -30,51 +30,31 @@ public class DatabaseInitializer {
     private Connection getConnection() throws SQLException, IOException {
         return connectionManager.getConnection();
     }
-
-    public void dropGroups() throws SQLException, IOException {
-        try (Connection connection = getConnection(); Statement statement = connection.createStatement()) {
-            statement.executeUpdate(DROP_GROUPS);
-        }
-    }
-
+    
     public void createGroups() throws SQLException, IOException {
         try (Connection connection = getConnection(); Statement statement = connection.createStatement()) {
+            statement.executeUpdate(DROP_GROUPS);
             statement.executeUpdate(CREATE_GROUPS);
-        }
-    }
-
-    public void dropCourses() throws SQLException, IOException {
-        try (Connection connection = getConnection(); Statement statement = connection.createStatement()) {
-            statement.executeUpdate(DROP_COURSES);
         }
     }
 
     public void createCourses() throws SQLException, IOException {
         try (Connection connection = getConnection(); Statement statement = connection.createStatement()) {
+            statement.executeUpdate(DROP_COURSES);
             statement.executeUpdate(CREATE_COURSES);
-        }
-    }
-
-    public void dropStudents() throws SQLException, IOException {
-        try (Connection connection = getConnection(); Statement statement = connection.createStatement()) {
-            statement.executeUpdate(DROP_STUDENTS);
         }
     }
 
     public void createStudents() throws SQLException, IOException {
         try (Connection connection = getConnection(); Statement statement = connection.createStatement()) {
+            statement.executeUpdate(DROP_STUDENTS);
             statement.executeUpdate(CREATE_STUDENTS);
-        }
-    }
-
-    public void dropStudentsCourses() throws SQLException, IOException {
-        try (Connection connection = getConnection(); Statement statement = connection.createStatement()) {
-            statement.executeUpdate(DROP_STUDENTS_COURSES);
         }
     }
 
     public void createStudentsCourses() throws SQLException, IOException {
         try (Connection connection = getConnection(); Statement statement = connection.createStatement()) {
+            statement.executeUpdate(DROP_STUDENTS_COURSES);
             statement.executeUpdate(CREATE_STUDENTS_COURSES);
         }
     }

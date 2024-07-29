@@ -15,13 +15,23 @@ import ua.com.foxminded.dao.jdbc.DatabaseInitializer;
 import ua.com.foxminded.dao.jdbc.JdbcCourseDao;
 import ua.com.foxminded.dao.jdbc.JdbcGroupDao;
 import ua.com.foxminded.dao.jdbc.JdbcStudentDao;
-import ua.com.foxminded.ui.SchoolFormatter;
+import ua.com.foxminded.ui.DataFormatter;
 import ua.com.foxminded.dao.StudentDao;
 
 public class Deanery {
 
     private static final List<String> COURSES = Arrays.asList("Math", "Biology", "History", "Psychology",
             "Computer Science", "Physics", "Chemistry", "English", "Geography", "Algebra");
+    private static final List<String> COURSES_DESCRIPTION = Arrays.asList("https://meet.google.com/whz-nwzu-use",
+            "https://us04web.zoom.us/j/9807992751?pwd=9wptej7DyMI44KAAblE1LFRiCzPw0C.1",
+        "",
+        "Lecture hall 2345",
+        "Ivan Ivanov, room 6238",
+        "https://iq.vntu.edu.ua/method/by2.php?card_id=58653",
+        "https://meet.google.com/awe-fdge-nhj",
+        "https://meet.google.com/bgr-adsf-ase",
+        "https://meet.google.com/ugn-ager-sdf",
+        "https://meet.google.com/grd-tyjt-yuj");
     private static final List<String> FIRST_NAMES = Arrays.asList("Caleb", "Grant", "Shaun", "Jamir", "Gordon",
             "Nicholas", "Matthias", "Kelton", "Grayson", "Brendan", "Fiona", "Katrina", "Jessie", "Destinee", "Maia",
             "Shannon", "Deja", "Carmen", "Carley", "Heidi");
@@ -35,7 +45,7 @@ public class Deanery {
     private static final int MAX_COURSES_PER_STUDENT = 3;
 
     private DatabaseInitializer databaseInitializer = new DatabaseInitializer();
-    private SchoolFormatter formatter = new SchoolFormatter();
+    private DataFormatter formatter = new DataFormatter();
 
     static Random random = new Random();
 
@@ -44,14 +54,13 @@ public class Deanery {
     }
 
     public void generateGroups() throws SQLException, IOException {
-        databaseInitializer.dropGroups();
         databaseInitializer.createGroups();
         GroupDao groupDao = new JdbcGroupDao();
-        int numberOfLatters = 26;
+        int numberOfLetters = 26;
         int numberOfDigits = 10;
-        for (int i = 0; i < 10; i++) {
-            Group group = new Group(Character.toString((char) (random.nextInt(numberOfLatters) + 'A'))
-                    + Character.toString((char) (random.nextInt(numberOfLatters) + 'A')) + "-"
+        for (int i = 0; i < NUMBER_OF_GROUPS; i++) {
+            Group group = new Group(Character.toString((char) (random.nextInt(numberOfLetters) + 'A'))
+                    + Character.toString((char) (random.nextInt(numberOfLetters) + 'A')) + "-"
                     + Integer.toString(random.nextInt(numberOfDigits))
                     + Integer.toString(random.nextInt(numberOfDigits)));
             groupDao.insert(group);
@@ -59,8 +68,7 @@ public class Deanery {
         System.out.println(formatter.formatGroups(groupDao.selectAll()));
     }
 
-    public void generateCourses() throws SQLException, IOException {
-        databaseInitializer.dropCourses();
+    /*public void generateCourses() throws SQLException, IOException {
         databaseInitializer.createCourses();
         CourseDao courseDao = new JdbcCourseDao();
         for (String courseName : COURSES) {
@@ -68,10 +76,21 @@ public class Deanery {
             courseDao.insert(course);
         }
         System.out.println(formatter.formatCourses(courseDao.selectAll()));
+    }*/
+
+    public void generateCourses() throws SQLException, IOException {
+        databaseInitializer.createCourses();
+        CourseDao courseDao = new JdbcCourseDao();
+        for (int i = 0; i < COURSES.size();i++) {
+            String courseName = COURSES.get(i);
+            String courseDescription = COURSES_DESCRIPTION.get(i);
+            Course course = new Course(courseName, courseDescription);
+            courseDao.insert(course);
+        }
+        System.out.println(formatter.formatCourses(courseDao.selectAll()));
     }
 
     public void generateStudents() throws SQLException, IOException {
-        databaseInitializer.dropStudents();
         databaseInitializer.createStudents();
         StudentDao studentDao = new JdbcStudentDao();
         int remainingStudents = NUMBER_OF_STUDENTS;
@@ -103,7 +122,6 @@ public class Deanery {
     }
 
     public void generateStudentsCourses() throws SQLException, IOException {
-        databaseInitializer.dropStudentsCourses();
         databaseInitializer.createStudentsCourses();
         StudentDao studentDao = new JdbcStudentDao();
         List<Integer> coursesIds = new ArrayList<>();
@@ -129,6 +147,7 @@ public class Deanery {
         System.out.println("d. Delete a student by the STUDENT_ID");
         System.out.println("e. Add a student to the course");
         System.out.println("f. Remove the student from one of their courses");
+        System.out.println("g. View schedule for student");
         System.out.println("Enter only latter (lovercase): ");
         Scanner scanner = new Scanner(System.in);
         String option = scanner.next();
@@ -178,6 +197,14 @@ public class Deanery {
             int courseId = scanner.nextInt();
             studentDao.deleteCourseByStudentIdAndCourseId(studentId, courseId);
             System.out.println(formatter.formatCourses(studentDao.selectCoursesByStudentId(studentId)));
+        } else if (option.equals("g")) {
+            StudentDao studentDao = new JdbcStudentDao();
+            System.out.println(formatter.formatStudents(studentDao.selectAll()));
+            System.out.println("Write studentId:");
+            int studentId = scanner.nextInt();
+            System.out.println("Write day of week:");
+            String dayOfWeek = scanner.next();
+            System.out.println(formatter.schedule(studentId, studentDao.selectCoursesByStudentId(studentId)));
         } else {
             System.out.println("Wrong option");
         }

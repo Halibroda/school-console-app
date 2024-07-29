@@ -20,11 +20,12 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import ua.com.foxminded.dao.CourseDao;
+import ua.com.foxminded.dao.jdbc.DatabaseInitializer;
 import ua.com.foxminded.dao.jdbc.JdbcCourseDao;
 import ua.com.foxminded.domain.Course;
 
 class JdbcCourseDaoTest {
-    
+
     private Connection connection;
 
     @BeforeEach
@@ -38,6 +39,8 @@ class JdbcCourseDaoTest {
         String password = properties.getProperty("jdbc.password");
         connection = DriverManager.getConnection(url, username, password);
         DatabaseConnection dbUnitConn = new DatabaseConnection(connection);
+        DatabaseInitializer DBInit = new DatabaseInitializer();
+        DBInit.createCourses();
         IDataSet dataSet = new FlatXmlDataSetBuilder().build(getClass().getClassLoader().getResourceAsStream("courses.xml"));
         DatabaseConfig dbConfig = dbUnitConn.getConfig();
         dbConfig.setProperty(DatabaseConfig.FEATURE_CASE_SENSITIVE_TABLE_NAMES, true);
@@ -46,9 +49,7 @@ class JdbcCourseDaoTest {
         dbConfig.setProperty(DatabaseConfig.PROPERTY_DATATYPE_FACTORY, new H2DataTypeFactory());
         DatabaseOperation.CLEAN_INSERT.execute(dbUnitConn, dataSet);
     }
-    
 
-    
     @Test
     void insert_insertCourse_courseInserted() throws IOException, SQLException {
         Course course = new Course("Inserted Course");
@@ -64,12 +65,13 @@ class JdbcCourseDaoTest {
         }
         assertTrue(courseInserted, "Course should have been inserted");
     }
-       
+
     @Test
     void update_updateCourse_courseUpdated() throws IOException, SQLException {
-        Course course = new Course("Math");
-        course.setDescription("Updated Mathematics Course");
+        Course course = new Course("Test");
         CourseDao courseDao = new JdbcCourseDao();
+        courseDao.insert(course);
+        course.setDescription("Updated Test Course");
         courseDao.update(course);
         List<Course> courses = courseDao.selectAll();
         boolean courseUpdated = false;
@@ -81,7 +83,7 @@ class JdbcCourseDaoTest {
         }
         assertTrue(courseUpdated, "Course should have been updated");
     }
-    
+
     @Test
     void deleteById_deleteCourse_courseDeleted() throws IOException, SQLException {
         int courseIdToDelete = 1;
@@ -97,7 +99,7 @@ class JdbcCourseDaoTest {
         }
         assertTrue(courseDeleted, "Course should have been deleted");
     }
-    
+
     @Test
     void selectAll_showAllCourses_coursesShown() throws IOException, SQLException {
         CourseDao courseDao = new JdbcCourseDao();

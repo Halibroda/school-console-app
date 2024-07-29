@@ -32,7 +32,7 @@ public class JdbcStudentDao implements StudentDao {
             + "first_name, last_name, students_courses.course_id, course_name from students_courses "
             + "JOIN students ON students.student_id = students_courses.student_id "
             + "JOIN courses ON courses.course_id = students_courses.course_id";
-    private static final String SELECT_COURSES_BY_STUDENT = "SELECT courses.course_id, course_name FROM students_courses "
+    private static final String SELECT_COURSES_BY_STUDENT = "SELECT courses.course_id, course_name, course_description FROM students_courses "
             + "JOIN students ON students.student_id = students_courses.student_id "
             + "JOIN courses ON courses.course_id = students_courses.course_id "
             + "WHERE students_courses.student_id = ?";
@@ -54,7 +54,7 @@ public class JdbcStudentDao implements StudentDao {
             preparedStatement.executeUpdate();
         }
     }
-    
+
     public void insertWithGroup(Student student) throws SQLException, IOException {
         try (Connection connection = getConnection();
                 PreparedStatement preparedStatement = connection.prepareStatement(INSERT_WITH_GROUP)) {
@@ -131,7 +131,7 @@ public class JdbcStudentDao implements StudentDao {
                 PreparedStatement preparedStatement = connection.prepareStatement(SELECT_ALL_COURSES)) {
             ResultSet resultSet = preparedStatement.executeQuery();
             while (resultSet.next()) {
-                studentToCourse.put(new Student(resultSet.getInt(2), resultSet.getString(3), resultSet.getString(4), resultSet.getInt(1)), 
+                studentToCourse.put(new Student(resultSet.getInt(2), resultSet.getString(3), resultSet.getString(4), resultSet.getInt(1)),
                         new Course(resultSet.getInt(5), resultSet.getString(6)));
             }
         }
@@ -145,7 +145,7 @@ public class JdbcStudentDao implements StudentDao {
             preparedStatement.setInt(1, studentId);
             ResultSet resultSet = preparedStatement.executeQuery();
             while (resultSet.next()) {
-                courses.add(new Course(resultSet.getInt(1), resultSet.getString(2)));
+                courses.add(new Course(resultSet.getInt(1), resultSet.getString(2), resultSet.getString(3)));
             }
         }
         return courses;

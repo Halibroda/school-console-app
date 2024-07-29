@@ -5,22 +5,27 @@ public class Course {
     private int id;
     private String name;
     private String description;
-    
+
     public Course(String name) {
         this.name = name;
     }
-    
+
     public Course(int id, String name) {
         this.id = id;
         this.name = name;
     }
-    
+
     public Course(int id, String name, String description) {
         this.id = id;
         this.name = name;
         this.description = description;
     }
-    
+
+    public Course(String name, String description) {
+        this.name = name;
+        this.description = description;
+    }
+
     public int getId() {
         return id;
     }
