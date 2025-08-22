@@ -8,8 +8,8 @@
     <properties>
         <junit-jupiter-api.version>5.8.2</junit-jupiter-api.version>
         <maven-compiler-plugin.version>3.8.1</maven-compiler-plugin.version>
-        <java.version>1.8</java.version>
         <postgresql.version>42.6.0</postgresql.version>
+        <java.version>1.8</java.version>
         <dbunit.version>2.7.3</dbunit.version>
         <h2.version>2.2.224</h2.version>
         <slf4j.version>2.0.9</slf4j.version>
